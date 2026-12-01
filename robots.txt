@@ -28,10 +28,24 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: CCBot
 User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
 User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: GoogleOther
+User-agent: YandexBot
 Allow: /
 Disallow: /404.html
 
+# This site's pages and posts, then the Atom feed of new posts, then the sitemaps of project sites
+# under this domain that publish their own (see `sitemap` in _data/deployments.yml).
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/feed.xml' | absolute_url }}
+{%- for d in site.data.deployments %}
+{%- if d.sitemap %}
+Sitemap: {{ d.sitemap }}
+{%- endif %}
+{%- endfor %}
 
 # Plain-text summary for language models: {{ '/llms.txt' | absolute_url }}
+# Full text of every post: {{ '/llms-full.txt' | absolute_url }}

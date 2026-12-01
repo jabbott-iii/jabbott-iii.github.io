@@ -2,6 +2,8 @@
 layout: default
 ---
 {%- assign project = site.data.projects | where: 'slug', page.project | first -%}
+{%- assign project_repo = project.repo | remove: 'https://github.com/' -%}
+{%- assign project_site = site.data.deployments | where: 'repo', project_repo | first -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
 <div class="read-progress" aria-hidden="true"><span data-progress></span></div>
@@ -63,7 +65,10 @@ layout: default
           <div><dt>Status</dt><dd>{{ project.status }}</dd></div>
         </dl>
         <p class="side-panel__text">{{ project.summary }}</p>
-        <a class="btn btn--teal btn--sm btn--block" href="{{ project.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>View repository</span></a>
+        {%- if project_site %}
+        <a class="btn btn--teal btn--sm btn--block" href="{{ project_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Visit website</span><span class="sr-only"> (opens in a new tab)</span></a>
+        {%- endif %}
+        <a class="btn btn--{% if project_site %}ghost{% else %}teal{% endif %} btn--sm btn--block" href="{{ project.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>View repository</span></a>
       </section>
       {%- endif %}
 

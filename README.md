@@ -18,7 +18,7 @@ Engineering log, resume and deployment hub for Joseph Abbott III, served by GitH
 | `_data/deployments.yml` | Deployed sites listed in the Deployments menu and page |
 | `_data/releases.yml` | Production releases listed on the Market page and counted on its home page tile |
 | `assets/css/style.css`, `assets/js/site.js` | All styling and behavior |
-| `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Crawler and answer-engine files, generated from the data above |
+| `robots.txt`, `sitemap.xml`, `feed.xml`, `llms.txt`, `llms-full.txt` | Crawler, feed reader, and answer-engine files, generated from the data above |
 
 ## Writing a post
 
@@ -42,9 +42,17 @@ sub-headline, so the page keeps a single `<h1>`.
 ## Projects and the archive
 
 The home page lists every project in `_data/projects.yml`, in file order, with its summary, status
-and links to the repository and its log entries. To archive a project, set `status: Archived`: it
+and links to the repository and its log entries. A project whose repository also has an entry in
+`_data/deployments.yml` gets a **Website** link to that site, on its card, in the sidebar of its
+posts, in `llms.txt`, and in the structured data. To archive a project, set `status: Archived`: it
 moves from the Projects column to the Archive column, and `llms.txt` lists it under
 "Archived projects".
+
+To take a project off the site's project lists without breaking the pages that refer to it, set
+`listed: false`. It leaves the Projects and Archive columns, the project list in `llms.txt`, and
+the home page's structured data. Its posts, its **Log** filter, the resume, and the Market page
+still find it by its slug. Denarii Dolor is set up this way: it appears on the Market page as a
+released app instead of as a project.
 
 Links from before the log moved to `/log/` (`/?project=…` and `/?q=…`) are forwarded to `/log/`.
 
@@ -54,7 +62,8 @@ The header's **Deployments** menu lists `_data/deployments.yml`. When it opens i
 GitHub API for any of your non-fork repositories with Pages switched on and adds the ones missing
 from the file, so a new deployment shows up before the file is updated. Add an entry to the file
 to give a deployment a proper description, structured data and (for sites under `jabbott.dev`) a
-sitemap entry.
+sitemap entry. If the site publishes its own `llms.txt` or `sitemap.xml`, add their addresses as
+`llms` and `sitemap`: `llms.txt` links to the first, and `robots.txt` lists the second.
 
 ## Market
 
@@ -67,7 +76,8 @@ store. To add a release, add an entry to `_data/releases.yml`:
   platform: Android
   store: Google Play
   store_url: https://play.google.com/store/apps/details?id=com.denariidolor
-  price: US$0.99           # the store's US price; update it when the store price changes
+  price: US$0.99           # the store's US price, as US$ and the amount or as Free
+  category: FinanceApplication   # schema.org applicationCategory
   privacy: /denarii-dolor/privacy-policy/   # optional
   summary: "One or two sentences about what the app does."
 ```
@@ -94,11 +104,18 @@ For generative engines, `robots.txt` explicitly allows the major AI crawlers, `l
 plain-text summary with links to every page, project and deployment, and `llms-full.txt` carries
 the full text of every post.
 
+`feed.xml` is an Atom feed of every post with its full text, linked from every page's `<head>`.
+Feed readers subscribe to it, and search engines read it as a list of recent posts, which is why
+`robots.txt` lists it as a sitemap next to `sitemap.xml`.
+
 ### Project sites and subdomains
 
 Project sites GitHub Pages serves under this domain (`https://jabbott.dev/<Repo>/`) share this
 site's `robots.txt` and `sitemap.xml`, so listing them in `_data/deployments.yml` is enough for
-crawlers to find them. List a project site's other pages that readers may look for on their own,
+crawlers to find them. If the project site builds its own `sitemap.xml`, as Doctrina's does, set
+its entry's `sitemap` so `robots.txt` lists it: crawlers read `robots.txt` only at the root of the
+host, so they would never find a sitemap inside `/Doctrina/` on their own. List a project site's
+other pages that readers may look for on their own,
 such as Nadir's instructions, under its entry's `pages`: each gets a sitemap entry and a link in
 `llms.txt`. Each project site's own pages still need their own head tags. Paste this
 into the project site's `<head>` and fill in the placeholders:

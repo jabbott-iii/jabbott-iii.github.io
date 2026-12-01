@@ -1,13 +1,19 @@
 {%- comment -%}
-  One project from _data/projects.yml, for the home page's Projects and Archive columns.
+  One project from _data/projects.yml, for the home page's Projects and Archive columns. A project
+  whose repository has an entry in _data/deployments.yml also links to that site.
 {%- endcomment -%}
 {%- assign pc = include.project -%}
 {%- assign pc_posts = site.posts | where: 'project', pc.slug | size -%}
+{%- assign pc_repo = pc.repo | remove: 'https://github.com/' -%}
+{%- assign pc_site = site.data.deployments | where: 'repo', pc_repo | first -%}
 <li class="project{% if pc.status == 'Archived' %} project--archived{% endif %}" data-lang="{{ pc.language | default: 'none' | downcase }}">
   <p class="project__meta"><span class="project__lang">{{ pc.language }}</span><span class="status" data-status="{{ pc.status | slugify }}">{{ pc.status }}</span></p>
   <h3 class="project__name">{{ pc.name }}</h3>
   <p class="project__summary">{{ pc.summary }}</p>
   <div class="project__links">
+    {%- if pc_site %}
+    <a class="btn btn--teal btn--sm" href="{{ pc_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Website</span><span class="sr-only"> for {{ pc.name }} (opens in a new tab)</span></a>
+    {%- endif %}
     <a class="btn btn--ghost btn--sm" href="{{ pc.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>Repository</span><span class="sr-only"> for {{ pc.name }} on GitHub (opens in a new tab)</span></a>
     {%- if pc_posts > 0 %}
     <a class="btn btn--slate btn--sm" href="{{ '/log/' | relative_url }}?project={{ pc.slug }}">{% include icon.html name="log" %}<span>Log · {{ pc_posts }}</span><span class="sr-only"> {% if pc_posts == 1 %}entry{% else %}entries{% endif %} for {{ pc.name }}</span></a>

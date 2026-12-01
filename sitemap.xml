@@ -28,6 +28,9 @@ sitemap: false
   {%- if p.sitemap == false or p.url == '/' or p.url == '/index.html' or p.url == '/log/' %}{% continue %}{% endif %}
   <url>
     <loc>{{ p.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+    {%- if p.url == '/resume/' %}
+    <lastmod>{{ site.data.resume.synced | date: '%Y-%m-%d' }}</lastmod>
+    {%- endif %}
     <priority>0.7</priority>
   </url>
 {%- endfor %}

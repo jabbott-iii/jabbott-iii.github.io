@@ -9,9 +9,10 @@ body_class: home
 {%- assign post_count = site.posts | size -%}
 {%- assign deploy_count = site.data.deployments | size -%}
 {%- assign release_count = site.data.releases | size -%}
-{%- assign archived = site.data.projects | where: 'status', 'Archived' -%}
+{%- assign listed = site.data.projects | where_exp: 'p', 'p.listed != false' -%}
+{%- assign archived = listed | where: 'status', 'Archived' -%}
 {%- assign archived_count = archived | size -%}
-{%- assign active_count = site.data.projects | size | minus: archived_count -%}
+{%- assign active_count = listed | size | minus: archived_count -%}
 <div class="container">
   <section class="welcome" aria-labelledby="welcome-title">
     <span class="hex-avatar hex-avatar--lg"><img src="{{ site.avatar }}&amp;s=240" alt="Portrait of {{ r.name | escape }}" width="112" height="112"></span>
@@ -77,7 +78,7 @@ body_class: home
         <span class="section-head__count">{{ active_count }} active</span>
       </div>
       <ul class="project-grid">
-        {%- for p in site.data.projects %}
+        {%- for p in listed %}
         {%- if p.status == 'Archived' %}{% continue %}{% endif %}
         {% include project-card.html project=p %}
         {%- endfor %}

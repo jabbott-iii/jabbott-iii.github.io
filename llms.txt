@@ -4,10 +4,11 @@ permalink: /llms.txt
 sitemap: false
 ---
 {%- assign r = site.data.resume -%}
-{%- assign archived = site.data.projects | where: 'status', 'Archived' -%}
+{%- assign listed = site.data.projects | where_exp: 'p', 'p.listed != false' -%}
+{%- assign archived = listed | where: 'status', 'Archived' -%}
 # {{ site.title }}
 
-> {{ site.url | remove: 'https://' }} is the engineering log of {{ r.name }}: {{ r.experience[0].role }} at {{ r.experience[0].org }}, software engineer (B.S. Software Engineering, Western Governors University, 2026) and U.S. Marine Corps veteran. It holds release notes, project updates and open-source work on Go, Rust and Kotlin tools.
+> {{ site.url | remove: 'https://' }} is the engineering log of {{ r.name }}: {{ r.experience[0].role }} at {{ r.experience[0].org }}, software engineer (B.S. Software Engineering, Western Governors University, 2026) and U.S. Marine Corps veteran. It holds release notes, project updates, and open-source work: tools in Go, Rust, and Kotlin, and rules and skills for large language model (LLM) coding agents.
 
 Key facts:
 
@@ -36,9 +37,11 @@ Experience, newest first:
 {%- endfor %}
 
 ## Projects
-{% for p in site.data.projects %}
+{% for p in listed %}
 {%- if p.status == 'Archived' %}{% continue %}{% endif %}
-- [{{ p.name }}]({{ p.repo }}): {{ p.summary }} Language: {{ p.language }}. Status: {{ p.status }}.
+{%- assign p_repo = p.repo | remove: 'https://github.com/' %}
+{%- assign p_site = site.data.deployments | where: 'repo', p_repo | first %}
+- [{{ p.name }}]({{ p.repo }}): {{ p.summary }} Language: {{ p.language }}. Status: {{ p.status }}.{% if p_site %} Website: {{ p_site.url }}{% endif %}
 {%- endfor %}
 {%- if archived.size > 0 %}
 
@@ -61,7 +64,7 @@ Apps released to the public:
 
 Sites built from these repositories and served live:
 {% for d in site.data.deployments %}
-- [{{ d.name }}]({{ d.url }}): {{ d.summary }} Source: https://github.com/{{ d.repo }}
+- [{{ d.name }}]({{ d.url }}): {{ d.summary }} Source: https://github.com/{{ d.repo }}{% if d.llms %} Its own llms.txt: {{ d.llms }}{% endif %}
 {%- for dp in d.pages %}
   - [{{ dp.name }}]({{ dp.url }}): {{ dp.summary }}
 {%- endfor %}
@@ -78,5 +81,6 @@ Newest first:
 ## Optional
 
 - [Full text of every post]({{ '/llms-full.txt' | absolute_url }})
+- [Atom feed of the engineering log]({{ '/feed.xml' | absolute_url }})
 - [Sitemap]({{ '/sitemap.xml' | absolute_url }})
 - [Site source](https://github.com/{{ site.social.github }}/{{ site.social.github }}.github.io)

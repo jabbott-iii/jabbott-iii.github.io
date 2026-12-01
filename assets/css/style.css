@@ -395,6 +395,7 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
 
 .btn--sm { height: 34px; padding: 0 14px; font-size: 12px; gap: 8px; }
 .btn--block { width: 100%; }
+.btn--block + .btn--block { margin-top: 8px; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
