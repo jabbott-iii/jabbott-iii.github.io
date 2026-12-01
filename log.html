@@ -24,7 +24,7 @@ body_class: log
   <section class="hero panel panel--brackets" data-carousel aria-roledescription="carousel" aria-labelledby="featured-title">
     <h2 class="sr-only" id="featured-title">Featured posts</h2>
     {%- for post in site.posts limit: 4 %}
-    {%- assign h_proj = site.data.projects | where: 'slug', post.project | first %}
+    {%- assign h_proj = site.data.projects | where_exp: 'proj', 'proj.slug == post.project' | first %}
     <article class="hero__slide{% if forloop.first %} is-active{% endif %}" id="hero-slide-{{ forloop.index }}" role="tabpanel" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% unless forloop.first %} hidden{% endunless %}>
       <a class="hero__media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
         {%- if forloop.first %}{% include post-visual.html post=post loading='eager' %}{% else %}{% include post-visual.html post=post %}{% endif -%}

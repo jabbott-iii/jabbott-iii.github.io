@@ -1,5 +1,5 @@
 {%- assign c_post = include.post -%}
-{%- assign c_proj = site.data.projects | where: 'slug', c_post.project | first -%}
+{%- assign c_proj = site.data.projects | where_exp: 'proj', 'proj.slug == c_post.project' | first -%}
 {%- assign c_desc = c_post.description | default: c_post.excerpt | strip_html | normalize_whitespace -%}
 {%- capture c_text -%}{{ c_post.title }} {{ c_desc }} {{ c_proj.name }} {{ c_post.kind }}{%- endcapture -%}
 <article class="card" data-project="{{ c_post.project | default: 'none' }}" data-text="{{ c_text | downcase | escape }}">

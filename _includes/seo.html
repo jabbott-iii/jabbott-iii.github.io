@@ -6,7 +6,7 @@
 {%- assign seo_base = site.url | append: site.baseurl -%}
 {%- assign seo_is_post = false -%}
 {%- if page.collection == 'posts' -%}{%- assign seo_is_post = true -%}{%- endif -%}
-{%- assign seo_project = site.data.projects | where: 'slug', page.project | first -%}
+{%- assign seo_project = site.data.projects | where_exp: 'proj', 'proj.slug == page.project' | first -%}
 {%- assign seo_project_repo = seo_project.repo | remove: 'https://github.com/' -%}
 {%- assign seo_project_site = site.data.deployments | where: 'repo', seo_project_repo | first -%}
 {%- assign seo_listed = site.data.projects | where_exp: 'p', 'p.listed != false' -%}

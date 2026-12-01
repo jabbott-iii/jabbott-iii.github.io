@@ -11,7 +11,7 @@ sitemap: false
 
 > Every post on {{ site.url }}, newest first, as plain text. Summary and links: {{ '/llms.txt' | absolute_url }}
 {% for post in site.posts %}
-{%- assign lp = site.data.projects | where: 'slug', post.project | first %}
+{%- assign lp = site.data.projects | where_exp: 'proj', 'proj.slug == post.project' | first %}
 
 ---
 

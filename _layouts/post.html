@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-{%- assign project = site.data.projects | where: 'slug', page.project | first -%}
+{%- comment -%}
+  Look up a post's project with where_exp, not where: Jekyll 3's where filter returns every project
+  when the post has no `project`, which made such posts show up as the first project.
+{%- endcomment -%}
+{%- assign project =site.data.projects | where_exp: 'proj', 'proj.slug == page.project' | first -%}
 {%- assign project_repo = project.repo | remove: 'https://github.com/' -%}
 {%- assign project_site = site.data.deployments | where: 'repo', project_repo | first -%}
 {%- assign words = content | strip_html | number_of_words -%}
@@ -79,7 +83,7 @@ layout: default
           {%- for post in site.posts -%}
             {%- if post.url == page.url or shown >= 5 -%}{%- continue -%}{%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
-            {%- assign lp = site.data.projects | where: 'slug', post.project | first %}
+            {%- assign lp = site.data.projects | where_exp: 'proj', 'proj.slug == post.project' | first %}
           <li><a href="{{ post.url | relative_url }}">{{ post.title }}<small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time> · {{ lp.name | default: 'Log' }}</small></a></li>
           {%- endfor %}
         </ul>

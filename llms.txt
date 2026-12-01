@@ -74,7 +74,7 @@ Sites built from these repositories and served live:
 
 Newest first:
 {% for post in site.posts %}
-{%- assign lp = site.data.projects | where: 'slug', post.project | first %}
+{%- assign lp = site.data.projects | where_exp: 'proj', 'proj.slug == post.project' | first %}
 - [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: '%Y-%m-%d' }}{% if lp %}, {{ lp.name }}{% endif %}): {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | strip }}
 {%- endfor %}
 

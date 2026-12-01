@@ -9,7 +9,7 @@
   {%- assign v_src = v_parts[1] | split: 'src="' -%}
   {%- assign v_img = v_src[1] | split: '"' | first -%}
 {%- endif -%}
-{%- assign v_proj = site.data.projects | where: 'slug', v_post.project | first -%}
+{%- assign v_proj = site.data.projects | where_exp: 'proj', 'proj.slug == v_post.project' | first -%}
 {%- if v_img -%}
 <img class="visual__img" src="{{ v_img }}" alt="" width="640" height="360" loading="{{ include.loading | default: 'lazy' }}" decoding="async">
 {%- else -%}

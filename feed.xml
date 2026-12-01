@@ -21,7 +21,7 @@ sitemap: false
   </author>
   <icon>{{ site.avatar | xml_escape }}</icon>
 {%- for post in site.posts %}
-{%- assign fp = site.data.projects | where: 'slug', post.project | first %}
+{%- assign fp = site.data.projects | where_exp: 'proj', 'proj.slug == post.project' | first %}
   <entry>
     <title>{{ post.title | xml_escape }}</title>
     <link rel="alternate" type="text/html" href="{{ post.url | absolute_url }}"/>
