@@ -32,7 +32,7 @@
   language: Markdown
   llms: https://jabbott.dev/Doctrina/llms.txt
   sitemap: https://jabbott.dev/Doctrina/sitemap.xml
-  summary: "The website for Doctrina's rules and skills for large language model (LLM) coding agents. It describes each rule and skill with a link to the Markdown file to copy, and hosts LUA101, a free Lua 5.4 course."
+  summary: "The website for Doctrina's rules and skills for large language model (LLM) coding agents. It describes each rule and skill with a link to the Markdown file to copy, and hosts two free courses: LUA101 on Lua 5.4 and PE101 on prompt engineering."
   pages:
     - name: Rules
       url: https://jabbott.dev/Doctrina/rules/
@@ -43,3 +43,6 @@
     - name: "LUA101: Lua 5.4 Full Course"
       url: https://jabbott.dev/Doctrina/lua101/
       summary: "A free, self-paced course, published as a Jupyter Book, that takes programmers from their first Lua 5.4 program to embedding Lua in C, with readings, notebook labs, practice exercises, self-tests, and assignments."
+    - name: "PE101: Prompt Engineering from First Prompt to Coding Agents"
+      url: https://jabbott.dev/Doctrina/pe101/
+      summary: "A free, self-paced course, published as a Jupyter Book, that takes programmers from their first prompt to configuring a coding agent. No part of it calls a model, so it needs no account or API key."

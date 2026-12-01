@@ -95,7 +95,7 @@
   repo: https://github.com/jabbott-iii/Doctrina
   language: Markdown
   status: Ongoing
-  summary: "Rules and skills for large language model (LLM) coding agents, ready for any repository to copy. The rules set standards for writing, commits, testing, and 16 languages and platforms. The skills are slash commands that plan a project, sweep its code for bugs and vulnerabilities, and build courses. Its website also hosts a free, self-paced Lua 5.4 course."
+  summary: "Rules and skills for large language model (LLM) coding agents, ready for any repository to copy. The rules set standards for writing, commits, testing, web front ends, and 16 languages and platforms. The skills are slash commands that plan a project, sweep its code for bugs and vulnerabilities, and build courses. Its website also hosts two free, self-paced courses: LUA101 on Lua 5.4 and PE101 on prompt engineering."
 
 - slug: lunaferra
   name: Lunaferra
