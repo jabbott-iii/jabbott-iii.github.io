@@ -13,11 +13,27 @@
   url: https://jabbott.dev/Nadir/
   language: Rust
   llms: https://jabbott.dev/Nadir/llms.txt
-  summary: "The demo page for Nadir, a top-down 2D game engine in Rust with no third-party crates. It plays the sandbox game as continuous integration (CI) recorded it from the latest passing build, lists every feature's progress, and links to a developer's guide."
+  sitemap: https://jabbott.dev/Nadir/sitemap.xml
+  summary: "The website for Nadir, a top-down 2D game engine in Rust with no third-party crates, built from each commit that passes continuous integration (CI). It lists every feature and its progress, plays the sandbox game as CI recorded it, lays out the roadmap, teaches game developers to use the engine, and draws every architecture diagram."
   pages:
+    - name: Features
+      url: https://jabbott.dev/Nadir/features/
+      summary: "Every feature of Nadir by area, from the renderer, the entity component system (ECS), and collision to the audio mixer, the asset cook, and the debug tools, each marked shipped, in progress, or planned from the roadmap."
+    - name: Demos and Plans
+      url: https://jabbott.dev/Nadir/demos-and-plans/
+      summary: "The sandbox game's scenes as CI recorded them from the latest build, including 10,000 sprites and 5,000 colliding entities, with a Linux download; then the roadmap, every milestone and task with its state, and the backlog."
     - name: Instructions
       url: https://jabbott.dev/Nadir/instructions/
-      summary: "A developer's guide to building a top-down 2D game with Nadir: setting up a project, the game loop, assets, drawing, collision, sound, the development tools, testing, and shipping. Its Rust examples are files in the engine's repository that its tests compile."
+      summary: "A developer's guide to building a top-down 2D game with Nadir: setting up a project, the game loop, input, assets, drawing, levels, collision, sound, game states, menus, saves, the development tools, testing, and shipping. Its Rust examples are files in the engine's repository that its tests compile."
+    - name: Architecture
+      url: https://jabbott.dev/Nadir/architecture/
+      summary: "C4 diagrams of Nadir: the system and its surroundings, its programs and the files between them, and its crates by layer with their dependencies, drawn as SVG from the repository's Mermaid at each build."
+    - name: The game loop
+      url: https://jabbott.dev/Nadir/architecture/game-loop/
+      summary: "Sequence diagrams of Nadir's game loop: setup, opening the window, the fixed 60 Hz ticks, the frame stages, drawing, the asset worker threads, hot reload, sound, and shutdown."
+    - name: The main types
+      url: https://jabbott.dev/Nadir/architecture/types/
+      summary: "Class diagrams of Nadir's main types: generational handles, the ECS world, assets, reflection, prefabs, levels, saves, the renderer, collision, audio, and the App."
 
 - name: Tidepool
   repo: jabbott-iii/Tidepool
