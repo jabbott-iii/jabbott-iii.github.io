@@ -20,6 +20,14 @@ social:
 # GitHub avatar doubles as the default share image and the person image in structured data.
 avatar: https://avatars.githubusercontent.com/u/84321953?v=4
 
+# jekyll-redirect-from (on the GitHub Pages plugin allowlist) forwards the addresses in a post's
+# `redirect_from` to that post, so links to removed posts keep working.
+plugins:
+  - jekyll-redirect-from
+
+redirect_from:
+  json: false
+
 markdown: kramdown
 kramdown:
   input: GFM

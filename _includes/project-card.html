@@ -1,9 +1,11 @@
 {%- comment -%}
   One project from _data/projects.yml, for the home page's Projects and Archive columns. A project
-  whose repository has an entry in _data/deployments.yml also links to that site.
+  whose repository has an entry in _data/deployments.yml also links to that site, and a project
+  named in a post's `archived_projects` links to the newest such post.
 {%- endcomment -%}
 {%- assign pc = include.project -%}
 {%- assign pc_posts = site.posts | where: 'project', pc.slug | size -%}
+{%- assign pc_archive = site.posts | where_exp: 'post', 'post.archived_projects contains pc.slug' | first -%}
 {%- assign pc_repo = pc.repo | remove: 'https://github.com/' -%}
 {%- assign pc_site = site.data.deployments | where: 'repo', pc_repo | first -%}
 <li class="project{% if pc.status == 'Archived' %} project--archived{% endif %}" data-lang="{{ pc.language | default: 'none' | downcase }}">
@@ -17,6 +19,9 @@
     <a class="btn btn--ghost btn--sm" href="{{ pc.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>Repository</span><span class="sr-only"> for {{ pc.name }} on GitHub (opens in a new tab)</span></a>
     {%- if pc_posts > 0 %}
     <a class="btn btn--slate btn--sm" href="{{ '/log/' | relative_url }}?project={{ pc.slug }}">{% include icon.html name="log" %}<span>Log · {{ pc_posts }}</span><span class="sr-only"> {% if pc_posts == 1 %}entry{% else %}entries{% endif %} for {{ pc.name }}</span></a>
+    {%- endif %}
+    {%- if pc_archive %}
+    <a class="btn btn--slate btn--sm" href="{{ pc_archive.url | relative_url }}">{% include icon.html name="log" %}<span>Archive log</span><span class="sr-only"> entry for {{ pc.name }}</span></a>
     {%- endif %}
   </div>
 </li>

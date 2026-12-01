@@ -39,6 +39,21 @@ image: https://…           # optional; otherwise the first image in the post, 
 The layout is applied automatically. A leading `# Heading` in the post is shown as the post's
 sub-headline, so the page keeps a single `<h1>`.
 
+## Removing a post
+
+Deleting a post breaks every link to its address. To keep those links working, add the old
+address to `redirect_from` in the front matter of the post that replaces it:
+
+```yaml
+redirect_from:
+  - /intro/2026/08/24/Munus-v2.html
+```
+
+The jekyll-redirect-from plugin then writes a page at the old address that forwards to the new
+post. Copy the old address from the live <https://jabbott.dev/sitemap.xml> rather than building it
+from the file name: GitHub Pages builds in UTC, so a post dated in the evening in a US time zone
+can get the next day's date in its address.
+
 ## Projects and the archive
 
 The home page lists every project in `_data/projects.yml`, in file order, with its summary, status
@@ -47,6 +62,11 @@ and links to the repository and its log entries. A project whose repository also
 posts, in `llms.txt`, and in the structured data. To archive a project, set `status: Archived`: it
 moves from the Projects column to the Archive column, and `llms.txt` lists it under
 "Archived projects".
+
+To point archived projects at a post about them, list their slugs in that post's front matter, as
+`archived_projects: [munus, cryptare]`. Each listed project's card gets an **Archive log** button
+that opens the newest such post, and its line in `llms.txt` links to that post. The Munus,
+Cryptare, Salus, and Capsus cards point at the December 1, 2026 archive post this way.
 
 To take a project off the site's project lists without breaking the pages that refer to it, set
 `listed: false`. It leaves the Projects and Archive columns, the project list in `llms.txt`, and

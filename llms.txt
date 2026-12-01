@@ -49,7 +49,8 @@ Experience, newest first:
 
 No longer actively developed:
 {% for p in archived %}
-- [{{ p.name }}]({{ p.repo }}): {{ p.summary }} Language: {{ p.language }}.
+{%- assign pa = site.posts | where_exp: 'post', 'post.archived_projects contains p.slug' | first %}
+- [{{ p.name }}]({{ p.repo }}): {{ p.summary }} Language: {{ p.language }}.{% if pa %} Archive notes: {{ pa.url | absolute_url }}{% endif %}
 {%- endfor %}
 {%- endif %}
 
