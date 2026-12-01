@@ -5,10 +5,14 @@
 # that are missing here, so a new deployment shows up before this file is updated.
 # `pages` lists a deployment's other pages that readers may look for on their own. Each one gets
 # a link under its deployment in llms.txt and (when served from this domain) a sitemap entry.
+# `llms` is the address of the site's own llms.txt, which llms.txt links to.
+# `sitemap` is the address of the site's own sitemap.xml. robots.txt lists it, because crawlers
+# read robots.txt only at the root of the host and never look for a sitemap inside /Repo/.
 - name: Nadir
   repo: jabbott-iii/Nadir
   url: https://jabbott.dev/Nadir/
   language: Rust
+  llms: https://jabbott.dev/Nadir/llms.txt
   summary: "The demo page for Nadir, a top-down 2D game engine in Rust with no third-party crates. It plays the sandbox game as continuous integration (CI) recorded it from the latest passing build, lists every feature's progress, and links to a developer's guide."
   pages:
     - name: Instructions
@@ -19,4 +23,23 @@
   repo: jabbott-iii/Tidepool
   url: https://jabbott.dev/Tidepool/
   language: Rust
+  llms: https://jabbott.dev/Tidepool/llms.txt
   summary: "Live demo for Tidepool, a zero-dependency Rust IDE: the checks and libraries that run on each commit, its architecture, and the progress of every feature."
+
+- name: Doctrina
+  repo: jabbott-iii/Doctrina
+  url: https://jabbott.dev/Doctrina/
+  language: Markdown
+  llms: https://jabbott.dev/Doctrina/llms.txt
+  sitemap: https://jabbott.dev/Doctrina/sitemap.xml
+  summary: "The website for Doctrina's rules and skills for large language model (LLM) coding agents. It describes each rule and skill with a link to the Markdown file to copy, and hosts LUA101, a free Lua 5.4 course."
+  pages:
+    - name: Rules
+      url: https://jabbott.dev/Doctrina/rules/
+      summary: "Every Doctrina rule: a Markdown file of standards that an LLM coding agent follows in a repository, for writing, commits, testing, dependencies, and each language and platform."
+    - name: Skills
+      url: https://jabbott.dev/Doctrina/skills/
+      summary: "Every Doctrina skill: a slash command that teaches an LLM coding agent a whole task, such as building a roadmap, sweeping code for bugs or vulnerabilities, or building a course."
+    - name: "LUA101: Lua 5.4 Full Course"
+      url: https://jabbott.dev/Doctrina/lua101/
+      summary: "A free, self-paced course, published as a Jupyter Book, that takes programmers from their first Lua 5.4 program to embedding Lua in C, with readings, notebook labs, practice exercises, self-tests, and assignments."

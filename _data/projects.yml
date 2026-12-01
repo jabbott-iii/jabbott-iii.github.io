@@ -1,6 +1,10 @@
 # Projects referenced by posts (`project:` front matter), the home page, llms.txt and structured data.
 # The home page lists them in this order. Set `status: Archived` to move a project from the
 # Projects column to the Archive column.
+# Set `listed: false` to leave a project out of the Projects and Archive columns, the project list
+# in llms.txt, and the home page's structured data, while posts, the resume, and the Market page
+# can still look it up by its slug.
+# A project whose repository has an entry in _data/deployments.yml gets a link to that site.
 - slug: munus
   name: Munus
   repo: https://github.com/jabbott-iii/Munus
@@ -27,6 +31,7 @@
   repo: https://github.com/jabbott-iii/DenariiDolor
   language: Kotlin
   status: Active
+  listed: false
   summary: "Android personal finance app that keeps an encrypted (SQLCipher) ledger on the phone, with no account, ads, analytics or internet access."
 
 - slug: nadir
@@ -84,6 +89,20 @@
   language: Kotlin
   status: In development
   summary: "Planned Android security app that will pair malware scanning with defenses against AI-era threats, such as fake AI-assistant apps and scam messages, and decide every verdict on the phone. Only its foundations exist so far; it offers no protection yet."
+
+- slug: doctrina
+  name: Doctrina
+  repo: https://github.com/jabbott-iii/Doctrina
+  language: Markdown
+  status: Ongoing
+  summary: "Rules and skills for large language model (LLM) coding agents, ready for any repository to copy. The rules set standards for writing, commits, testing, and 16 languages and platforms. The skills are slash commands that plan a project, sweep its code for bugs and vulnerabilities, and build courses. Its website also hosts a free, self-paced Lua 5.4 course."
+
+- slug: lunaferra
+  name: Lunaferra
+  repo: https://github.com/jabbott-iii/Lunaferra
+  language: Rust
+  status: In development
+  summary: "Scripting language derived from Lua 5.5, with Python's operators, for Rust programs to embed, built with no third-party crates. It is designed to keep memory safe whatever a script does and to free memory in the same order on every run. The parser and the heap, strings, and tables of its virtual machine work. The compiler, running scripts, and a just-in-time (JIT) compiler are planned."
 
 - slug: open-source
   name: Open Source
