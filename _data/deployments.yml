@@ -35,12 +35,12 @@
       url: https://jabbott.dev/Nadir/architecture/types/
       summary: "Class diagrams of Nadir's main types: generational handles, the ECS world, assets, reflection, prefabs, levels, saves, the renderer, collision, audio, and the App."
 
-- name: Tidepool
-  repo: jabbott-iii/Tidepool
-  url: https://jabbott.dev/Tidepool/
+- name: Cargobay
+  repo: jabbott-iii/Cargobay
+  url: https://jabbott.dev/Cargobay/
   language: Rust
-  llms: https://jabbott.dev/Tidepool/llms.txt
-  summary: "Live demo for Tidepool, a zero-dependency Rust IDE: the checks and libraries that run on each commit, its architecture, and the progress of every feature."
+  llms: https://jabbott.dev/Cargobay/llms.txt
+  summary: "Live demo for Cargobay, a zero-dependency Rust IDE: the checks and libraries that run on each commit, its architecture, and the progress of every feature."
 
 - name: Doctrina
   repo: jabbott-iii/Doctrina

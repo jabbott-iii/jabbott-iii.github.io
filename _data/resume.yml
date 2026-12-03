@@ -20,7 +20,7 @@ summary: >-
 
 about:
   - "Marine veteran and Senior Field Engineer who keeps mission-critical training systems secure and running, now bringing that operational discipline to DevOps, Software Engineering, and Platform Engineering."
-  - "On my own time, I build software, publish it on GitHub, and write about it in my engineering log at jabbott.dev. Since July 2026, I have released four command-line tools in Go, including Cryptare, a file encryption tool with signed releases. I have also published Denarii Dolor on Google Play: an Android app, written in Kotlin, that keeps personal finance records encrypted on the phone. I have had five pull requests merged into three open-source projects. I am now writing Rust projects with no third-party libraries, such as the 2D game engine Nadir and the SQL database hardshellDB."
+  - "On my own time, I build software, publish it on GitHub, and write about it in my engineering log at jabbott.dev. Since July 2026, I have released four command-line tools in Go, including Cryptare, a file encryption tool with signed releases. I have also published Denarii Dolor on Google Play: an Android app, written in Kotlin, that keeps personal finance records encrypted on the phone. I have had five pull requests merged into three open-source projects. I am now writing Rust projects with no third-party libraries, such as the 2D game engine Nadir and the SQL database Hardshelldb."
   - "Clearance: Secret"
   - "I’m relocating to Boise, Idaho, and I’m open to DevOps, DevSecOps, Cloud, and Software Engineering roles in Boise or remote. Let’s connect."
 
