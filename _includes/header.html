@@ -62,5 +62,11 @@
           <span class="sr-only">(opens in a new tab)</span>
         </a>
       </nav>
+
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <span class="sr-only">Light mode</span>
+        {% include icon.html name="sun" class="theme-toggle__sun" %}
+        {% include icon.html name="moon" class="theme-toggle__moon" %}
+      </button>
     </div>
   </header>

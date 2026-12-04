@@ -7,10 +7,13 @@
   const GITHUB_USER = root.dataset.github || 'jabbott-iii';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const session = {
-    get(key) { try { return sessionStorage.getItem(key); } catch { return null; } },
-    set(key, value) { try { sessionStorage.setItem(key, value); } catch { /* storage unavailable */ } },
-  };
+  // Reading window.localStorage itself can throw when storage is blocked, so it stays in the try.
+  const storage = (area) => ({
+    get(key) { try { return window[area].getItem(key); } catch { return null; } },
+    set(key, value) { try { window[area].setItem(key, value); } catch { /* storage unavailable */ } },
+  });
+  const session = storage('sessionStorage');
+  const local = storage('localStorage');
 
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -38,6 +41,32 @@
       nav.classList.toggle('is-open', open);
     });
   }
+
+  // ---------- Color theme: dark by default, light when chosen ----------
+  // The inline script in _layouts/default.html applies a saved choice before the first paint.
+  // This code saves new choices, keeps the button's state and the browser's toolbar color in
+  // sync, and follows a change made in another tab.
+  const THEME_KEY = 'jabbott:theme';
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const setTheme = (light) => {
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(light));
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (themeColor && bg) themeColor.content = bg;
+  };
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const light = root.dataset.theme !== 'light';
+      setTheme(light);
+      local.set(THEME_KEY, light ? 'light' : 'dark');
+    });
+  }
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY) setTheme(event.newValue === 'light');
+  });
+  setTheme(root.dataset.theme === 'light');
 
   // ---------- Deployments: menu + live discovery from GitHub ----------
   const DEPLOY_CACHE = 'jabbott:deployments:v1';
