@@ -73,15 +73,15 @@
   name: rustedscreep
   repo: https://github.com/jabbott-iii/rustedscreep
   language: Rust
-  status: In development
-  summary: "Rust bot for Screeps, an online strategy game played by writing the code that controls your units. Compiled to WebAssembly, it runs live on the official server; its economy and base planner work, and defense and expansion are planned."
+  status: Production maintenance
+  summary: "Rust bot for Screeps: World, an online strategy game played by writing the code that controls your units. Compiled to WebAssembly, it runs live on the official server, and its v1.0.0 release is on GitHub and crates.io. It runs a colony's economy, plans its bases, mines neighboring rooms, defends them, claims new rooms, attacks other players, and trades on the market. Its attacks and room claims have run only in tests so far, not on the live server."
 
-- slug: grimoire
-  name: Grimoire
-  repo: https://github.com/jabbott-iii/Grimoire
+- slug: agenticforge
+  name: Agenticforge
+  repo: https://github.com/jabbott-iii/Agenticforge
   language: Rust
   status: In development
-  summary: "Rust CLI that installs rules, skills, agents, tools, and MCP (Model Context Protocol) servers for AI coding assistants from a built-in catalog. It writes each one where Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, or any assistant that reads AGENTS.md expects it. No version has been released yet."
+  summary: "Rust CLI that copies Doctrina's rules and skills for AI coding agents into a project, each under a number that never changes, and later updates or removes them. It also runs two Model Context Protocol (MCP) servers, programs that give an agent tools to call. Installing agents is planned, and no version has been released yet."
 
 - slug: aegis
   name: Aegis
