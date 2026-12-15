@@ -14,7 +14,7 @@
   <p class="project__summary">{{ pc.summary }}</p>
   <div class="project__links">
     {%- if pc_site %}
-    <a class="btn btn--teal btn--sm" href="{{ pc_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Website</span><span class="sr-only"> for {{ pc.name }} (opens in a new tab)</span></a>
+    <a class="btn btn--outline btn--sm" href="{{ pc_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Website</span><span class="sr-only"> for {{ pc.name }} (opens in a new tab)</span></a>
     {%- endif %}
     <a class="btn btn--ghost btn--sm" href="{{ pc.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>Repository</span><span class="sr-only"> for {{ pc.name }} on GitHub (opens in a new tab)</span></a>
     {%- if pc_posts > 0 %}

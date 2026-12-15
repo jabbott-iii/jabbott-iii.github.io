@@ -70,7 +70,7 @@ layout: default
         </dl>
         <p class="side-panel__text">{{ project.summary }}</p>
         {%- if project_site %}
-        <a class="btn btn--teal btn--sm btn--block" href="{{ project_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Visit website</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--outline btn--sm btn--block" href="{{ project_site.url }}" rel="noopener" target="_blank">{% include icon.html name="external" %}<span>Visit website</span><span class="sr-only"> (opens in a new tab)</span></a>
         {%- endif %}
         <a class="btn btn--{% if project_site %}ghost{% else %}teal{% endif %} btn--sm btn--block" href="{{ project.repo }}" rel="noopener" target="_blank">{% include icon.html name="github" %}<span>View repository</span></a>
       </section>
