@@ -17,7 +17,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <div class="deploy" data-deploy>
-          <a class="nav-tile deploy__toggle{% if page.url == '/deployments/' %} is-current{% endif %}" href="{{ '/deployments/' | relative_url }}" aria-controls="deploy-panel" data-deploy-toggle>
+          <a class="nav-tile nav-tile--deploy deploy__toggle{% if page.url == '/deployments/' %} is-current{% endif %}" href="{{ '/deployments/' | relative_url }}" aria-controls="deploy-panel" data-deploy-toggle>
             <span class="nav-tile__fx"></span>
             <span class="nav-tile__icon">{% include icon.html name="satellite" %}</span>
             <span>Deployments</span>
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <a class="nav-tile{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+        <a class="nav-tile nav-tile--neutral{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
           <span class="nav-tile__fx"></span>
           <span class="nav-tile__icon">{% include icon.html name="home" %}</span>
           <span>Home</span>
@@ -45,17 +45,17 @@
           <span class="nav-tile__icon">{% include icon.html name="log" %}</span>
           <span>Log</span>
         </a>
-        <a class="nav-tile{% if page.url == '/resume/' %} is-current{% endif %}" href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>
+        <a class="nav-tile nav-tile--resume{% if page.url == '/resume/' %} is-current{% endif %}" href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>
           <span class="nav-tile__fx"></span>
           <span class="nav-tile__icon">{% include icon.html name="id" %}</span>
           <span>Resume</span>
         </a>
-        <a class="nav-tile{% if page.url == '/market/' %} is-current{% endif %}" href="{{ '/market/' | relative_url }}"{% if page.url == '/market/' %} aria-current="page"{% endif %}>
+        <a class="nav-tile nav-tile--market{% if page.url == '/market/' %} is-current{% endif %}" href="{{ '/market/' | relative_url }}"{% if page.url == '/market/' %} aria-current="page"{% endif %}>
           <span class="nav-tile__fx"></span>
           <span class="nav-tile__icon">{% include icon.html name="market" %}</span>
           <span>Market</span>
         </a>
-        <a class="nav-tile" href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">
+        <a class="nav-tile nav-tile--neutral" href="https://github.com/{{ site.social.github }}" rel="me noopener" target="_blank">
           <span class="nav-tile__fx"></span>
           <span class="nav-tile__icon">{% include icon.html name="github" %}</span>
           <span>GitHub</span>

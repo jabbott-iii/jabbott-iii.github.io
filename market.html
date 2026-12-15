@@ -46,7 +46,7 @@ permalink: /market/
           {%- endif %}
         </dl>
         <div class="btn-row">
-          <a class="btn btn--bronze btn--sm" href="{{ a.store_url | escape }}" target="_blank" rel="noopener">{% include icon.html name="external" %}<span>Get it on {{ a.store }}</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn--amber btn--sm" href="{{ a.store_url | escape }}" target="_blank" rel="noopener">{% include icon.html name="external" %}<span>Get it on {{ a.store }}</span><span class="sr-only"> (opens in a new tab)</span></a>
           {%- if a.privacy %}
           <a class="btn btn--ghost btn--sm" href="{{ a.privacy | relative_url }}">{% include icon.html name="shield" %}<span>Privacy policy</span><span class="sr-only"> for {{ a.name }}</span></a>
           {%- endif %}

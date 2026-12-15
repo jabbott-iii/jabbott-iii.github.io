@@ -147,7 +147,7 @@
     dot.setAttribute('aria-hidden', 'true');
     kicker.append(dot, ` Online // ${d.language || 'Web'}`);
     const actions = el('div', 'btn-row');
-    const launch = el('a', 'btn btn--bronze btn--sm', 'Launch');
+    const launch = el('a', 'btn btn--amber btn--sm', 'Launch');
     launch.href = d.url;
     launch.target = '_blank';
     launch.rel = 'noopener';

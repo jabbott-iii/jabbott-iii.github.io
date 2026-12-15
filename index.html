@@ -25,7 +25,7 @@ body_class: home
 
   <nav aria-label="Site sections">
     <ul class="portals">
-      <li class="portal">
+      <li class="portal portal--resume">
         <span class="portal__fx" aria-hidden="true">{% include icon.html name="id" class="portal__ghost" %}</span>
         <div class="portal__top">
           <span class="portal__index">01</span>
@@ -36,7 +36,7 @@ body_class: home
         <p class="portal__meta"><span><span>Synced <time datetime="{{ r.synced | date: '%Y-%m-%d' }}">{{ r.synced | date: '%Y.%m.%d' }}</time></span></span>{% include icon.html name="arrow" class="portal__arrow" %}</p>
       </li>
 
-      <li class="portal">
+      <li class="portal portal--log">
         <span class="portal__fx" aria-hidden="true">{% include icon.html name="log" class="portal__ghost" %}</span>
         <div class="portal__top">
           <span class="portal__index">02</span>
@@ -47,7 +47,7 @@ body_class: home
         <p class="portal__meta"><span><span>{{ post_count }} {% if post_count == 1 %}entry{% else %}entries{% endif %} · <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y.%m.%d' }}</time></span></span>{% include icon.html name="arrow" class="portal__arrow" %}</p>
       </li>
 
-      <li class="portal">
+      <li class="portal portal--deploy">
         <span class="portal__fx" aria-hidden="true">{% include icon.html name="satellite" class="portal__ghost" %}</span>
         <div class="portal__top">
           <span class="portal__index">03</span>
@@ -58,7 +58,7 @@ body_class: home
         <p class="portal__meta"><span><span class="status-dot" aria-hidden="true"></span> {{ deploy_count }} live {% if deploy_count == 1 %}site{% else %}sites{% endif %}</span>{% include icon.html name="arrow" class="portal__arrow" %}</p>
       </li>
 
-      <li class="portal">
+      <li class="portal portal--market">
         <span class="portal__fx" aria-hidden="true">{% include icon.html name="market" class="portal__ghost" %}</span>
         <div class="portal__top">
           <span class="portal__index">04</span>
