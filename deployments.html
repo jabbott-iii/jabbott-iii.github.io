@@ -28,7 +28,7 @@ permalink: /deployments/
       <p class="deploy-card__url">{{ d.url | remove: 'https://' | remove: 'http://' }}</p>
       <p class="deploy-card__text">{{ d.summary }}</p>
       <div class="btn-row">
-        <a class="btn btn--amber btn--sm" href="{{ d.url }}" target="_blank" rel="noopener">{% include icon.html name="external" %}<span>Launch</span></a>
+        <a class="btn btn--bronze btn--sm" href="{{ d.url }}" target="_blank" rel="noopener">{% include icon.html name="external" %}<span>Launch</span></a>
         <a class="btn btn--ghost btn--sm" href="https://github.com/{{ d.repo }}" target="_blank" rel="noopener">{% include icon.html name="github" %}<span>Repository</span></a>
       </div>
     </article>

@@ -4,16 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0c0d">
+  <meta name="theme-color" content="#051223">
   <script>
     (() => {
       const root = document.documentElement;
       root.classList.add('js');
-      // Dark is the default. Apply a saved light choice before the stylesheet paints, so the page
-      // doesn't flash dark first. assets/js/site.js handles the toggle.
-      try {
-        if (localStorage.getItem('jabbott:theme') === 'light') root.dataset.theme = 'light';
-      } catch { /* storage unavailable */ }
+      // Choose the theme before the stylesheet paints, so the page doesn't flash the wrong one:
+      // the visitor's saved choice, or else the system's light or dark setting. Without
+      // JavaScript the page stays dark. assets/js/site.js handles the theme button.
+      let saved = null;
+      try { saved = localStorage.getItem('jabbott:theme'); } catch { /* storage unavailable */ }
+      const light = saved === 'light'
+        || (saved !== 'dark' && window.matchMedia('(prefers-color-scheme: light)').matches);
+      if (light) {
+        root.dataset.theme = 'light';
+        const scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.content = 'light';
+      }
     })();
   </script>
 {% include seo.html %}

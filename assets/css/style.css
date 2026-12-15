@@ -1,62 +1,84 @@
-/* jabbott.dev — hand-built stylesheet. Dark "capsuleer UI" look: deep-space backdrop,
-   translucent hairline panels, teal signal accents and squared uppercase type. A light theme
-   swaps the color tokens; see "Light theme" below. */
+/* jabbott.dev — hand-built stylesheet. "Capsuleer UI" look: deep-space backdrop, translucent
+   hairline panels, teal signal accents and squared uppercase type. A dark and a light theme
+   share every rule and differ only in their color tokens; see "Color themes" below. */
 
-/* Dark theme, the default. Rules use these tokens instead of literal colors, so the light theme
-   only has to redefine the tokens. */
+/* ---------- Color themes ---------- */
+
+/* Both themes are built from two five-color palettes:
+   - Earth: deep teal #2a6e6f, soft teal #6fa7a8, bronze #885f43, dark brown #6f422d, and sand
+     #c8b3a0.
+   - Space: indigo #2a1b60, purple #4e2899, navy #051223, cyan #1a92b5, and steel blue #1a5e85.
+   The dark theme stands on the navy and the light theme on the sand. Each accent keeps its hue
+   in both themes and changes only its lightness, so text in any accent keeps a contrast of at
+   least 4.5:1 on the page, the panels, and the slate chips. The backdrop draws bronze circuit
+   traces and purple synapses in both themes.
+
+   Which theme shows: the visitor's own choice from the header's theme button if they made one,
+   otherwise their system's light or dark setting. The inline script in _layouts/default.html
+   applies it before the first paint by setting data-theme="light" for the light theme. Without
+   JavaScript the page stays dark. */
+
+/* Dark theme. Rules use these tokens instead of literal colors, so the light theme only has to
+   redefine the tokens. */
 :root {
-  --bg: #0b0c0d;
-  --bg-raise: #121517;
-  --panel: rgba(16, 19, 21, 0.78);
-  --panel-solid: #14181a;
-  --panel-hover: #1a2023;
-  --slate: #29353a;
-  --slate-2: #1b2326;
-  --slate-hi: #34444a;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.16);
-  --text: #eef2f3;
-  --text-2: #b3bdc1;
-  --text-3: #7d898e;
+  --bg: #051223;
+  --bg-raise: #08182a;
+  --panel: rgba(10, 28, 45, 0.78);
+  --panel-solid: #0b1d2f;
+  --panel-hover: #112639;
+  --slate: #183449;
+  --slate-2: #0e2537;
+  --slate-hi: #214058;
+  --line: rgba(210, 232, 246, 0.08);
+  --line-2: rgba(210, 232, 246, 0.16);
+  --text: #ecf1f5;
+  --text-2: #b5c3ce;
+  --text-3: #8da0ae;
   /* --tint is the color with the most contrast against the page. Mixed in at a few percent, it
      makes hover washes, scan lines, and grid lines; mixed with an accent, it makes hover labels. */
   --tint: #fff;
   /* Shadows mix this color with transparent; the light theme gives it an alpha to soften them. */
   --shadow: #000;
-  --teal: #5ccbcb;
-  --teal-hi: #8fe5e5;
+  /* Teal is the main accent: links, focus rings, and keywords. */
+  --teal: #67c6c8;
+  --teal-hi: #9de3e4;
   --teal-wash: color-mix(in srgb, var(--teal) 10%, transparent);
   --teal-glow: color-mix(in srgb, var(--teal) 35%, transparent);
   /* Text on a solid accent fill, such as an active filter chip. */
-  --on-accent: #071012;
-  --amber: #f2c200;
-  /* Amber fills stay bright in both themes and always carry dark text. */
-  --amber-fill: #f2c200;
-  --amber-fill-hi: #ffd84a;
-  --green: #3ddc97;
-  --rust: #f09a4a;
-  --violet: #a58cff;
-  --bronze: #cd7f32;
-  --bronze-hi: #ffc98f;
-  --purple: #9a6bff;
-  --purple-hi: #e3d6ff;
-  --header-bg: rgba(9, 10, 11, 0.84);
-  --drawer-bg: rgba(9, 10, 11, 0.97);
-  --popover-bg: rgba(12, 15, 17, 0.97);
-  --footer-bg: rgba(7, 8, 9, 0.92);
-  --command-bg: rgba(30, 37, 40, 0.72);
-  --space-glow: rgba(38, 70, 82, 0.4);
-  --plate-from: #142328;
-  --plate-to: #0c1113;
-  --img-bg: #000;
-  --code-bg: #0a0f11;
-  --code-text: #d9e3e6;
-  --code-inline: #a9ecec;
-  --syn-comment: #6f7d82;
-  --syn-string: #e9c46a;
-  --syn-name: #9fc7ff;
-  --syn-title: #eef2f3;
-  --syn-punct: #9aa7ab;
+  --on-accent: #051223;
+  /* Secondary accents. Cyan marks deployments and live status, sand the resume and work in
+     progress, bronze Rust projects, and purple the market and Kotlin projects. */
+  --cyan: #4dbfe5;
+  --sand: #c8b3a0;
+  --bronze: #daa17b;
+  --purple: #b09ef9;
+  /* Solid bronze buttons. Their text is --on-bronze: navy here, white in the light theme. */
+  --bronze-fill: #c48961;
+  --bronze-fill-hi: #d8a57e;
+  --on-bronze: #051223;
+  /* The backdrop's drawings: bronze circuit traces on the left and purple synapses on the right.
+     The -hi colors light up the sparks that travel along them. */
+  --circuit: #bb7b4e;
+  --circuit-hi: #eec9a9;
+  --synapse: #7d59db;
+  --synapse-hi: #d1c9fc;
+  --header-bg: rgba(2, 14, 30, 0.84);
+  --drawer-bg: rgba(2, 14, 30, 0.97);
+  --popover-bg: rgba(5, 20, 38, 0.97);
+  --footer-bg: rgba(1, 11, 27, 0.92);
+  --command-bg: rgba(20, 46, 65, 0.72);
+  --space-glow: rgba(14, 84, 113, 0.4);
+  --plate-from: #0a2d3a;
+  --plate-to: #051525;
+  --img-bg: #010611;
+  --code-bg: #040d1c;
+  --code-text: #dae3e9;
+  --code-inline: #9de3e4;
+  --syn-comment: #7c8f9d;
+  --syn-string: #dfc1a6;
+  --syn-name: #7acbe9;
+  --syn-title: #ecf1f5;
+  --syn-punct: #a0adb6;
   --syn-error: #ff8a80;
   --font: "Saira", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -67,56 +89,56 @@
   color-scheme: dark;
 }
 
-/* ---------- Light theme ---------- */
-
-/* Chosen with the header's theme button; the inline script in _layouts/default.html sets the
-   attribute before the first paint. Accents are darker than in the dark theme so text in them
-   keeps a contrast of at least 4.5:1 on the light panels and the slate chips. The selector has
-   the same specificity as :root, so the print styles at the end of this file still win. */
+/* Light theme. Surfaces are tints of the sand; accents are darker than in the dark theme so their
+   text stays at 4.5:1 or better. The selector has the same specificity as :root, so the print
+   styles at the end of this file still win. */
 [data-theme="light"] {
-  --bg: #eef2f4;
-  --bg-raise: #f7f9fa;
-  --panel: rgba(255, 255, 255, 0.82);
-  --panel-solid: #fff;
-  --panel-hover: #eef3f5;
-  --slate: #dce4e7;
-  --slate-2: #e4eaec;
-  --slate-hi: #cdd8dc;
-  --line: rgba(16, 40, 48, 0.12);
-  --line-2: rgba(16, 40, 48, 0.24);
-  --text: #10181b;
-  --text-2: #3a484e;
-  --text-3: #56656b;
+  --bg: #f3ede6;
+  --bg-raise: #f9f5f1;
+  --panel: rgba(255, 253, 251, 0.82);
+  --panel-solid: #fefbf9;
+  --panel-hover: #f3ede7;
+  --slate: #e8ded3;
+  --slate-2: #eee6dd;
+  --slate-hi: #dccec1;
+  --line: rgba(63, 39, 29, 0.12);
+  --line-2: rgba(63, 39, 29, 0.24);
+  --text: #261b16;
+  --text-2: #53443b;
+  --text-3: #6b5b51;
   --tint: #000;
-  --shadow: rgba(20, 40, 48, 0.35);
-  --teal: #0a6e6f;
-  --teal-hi: #064e4f;
+  --shadow: rgba(47, 29, 18, 0.3);
+  --teal: #1d6768;
+  --teal-hi: #07494b;
   --on-accent: #fff;
-  --amber: #7f5b00;
-  --green: #0b6f4c;
-  --rust: #a2480f;
-  --violet: #6345c8;
-  --bronze: #c07a35;
-  --bronze-hi: #d9822f;
-  --purple: #8c66e8;
-  --purple-hi: #7b4ddb;
-  --header-bg: rgba(248, 250, 251, 0.86);
-  --drawer-bg: rgba(248, 250, 251, 0.98);
-  --popover-bg: rgba(255, 255, 255, 0.98);
-  --footer-bg: rgba(226, 232, 235, 0.92);
-  --command-bg: rgba(255, 255, 255, 0.72);
-  --space-glow: rgba(92, 203, 203, 0.18);
-  --plate-from: #dcebee;
-  --plate-to: #f4f8f9;
+  --cyan: #1a5d83;
+  --sand: #644f3d;
+  --bronze: #7f5134;
+  --purple: #4e2899;
+  --bronze-fill: #885f43;
+  --bronze-fill-hi: #6f422d;
+  --on-bronze: #fff;
+  --circuit: #885f43;
+  --circuit-hi: #ac6734;
+  --synapse: #7658cb;
+  --synapse-hi: #5f36b6;
+  --header-bg: rgba(250, 246, 242, 0.86);
+  --drawer-bg: rgba(250, 246, 242, 0.98);
+  --popover-bg: rgba(254, 251, 249, 0.98);
+  --footer-bg: rgba(234, 225, 216, 0.92);
+  --command-bg: rgba(255, 253, 251, 0.72);
+  --space-glow: rgba(111, 167, 168, 0.2);
+  --plate-from: #c8e5e5;
+  --plate-to: #f9f4ef;
   --img-bg: #fff;
-  --code-bg: #f6f8f9;
-  --code-text: #1d272b;
-  --code-inline: #0b5d5e;
-  --syn-comment: #5d6b70;
-  --syn-string: #7f5600;
-  --syn-name: #1b5cb0;
-  --syn-title: #10181b;
-  --syn-punct: #4a575c;
+  --code-bg: #f7f2ed;
+  --code-text: #2c211b;
+  --code-inline: #05595a;
+  --syn-comment: #6b5d55;
+  --syn-string: #6f422d;
+  --syn-name: #1a5e85;
+  --syn-title: #261b16;
+  --syn-punct: #51453e;
   --syn-error: #b3261e;
   color-scheme: light;
 }
@@ -172,10 +194,10 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
 .skip-link {
   position: absolute; left: 16px; top: -60px; z-index: 100;
   padding: 10px 16px;
-  background: var(--amber-fill); color: #111;
+  background: var(--bronze-fill); color: var(--on-bronze);
   font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
 }
-.skip-link:focus { top: 12px; color: #111; }
+.skip-link:focus { top: 12px; color: var(--on-bronze); }
 
 .container {
   width: 100%;
@@ -194,8 +216,8 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   position: fixed; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none;
   background:
-    radial-gradient(800px 900px at 104% 35%, color-mix(in srgb, var(--purple) 10%, transparent), transparent 62%),
-    radial-gradient(800px 900px at -4% 60%, color-mix(in srgb, var(--bronze) 8%, transparent), transparent 62%),
+    radial-gradient(800px 900px at 104% 35%, color-mix(in srgb, var(--synapse) 10%, transparent), transparent 62%),
+    radial-gradient(800px 900px at -4% 60%, color-mix(in srgb, var(--circuit) 8%, transparent), transparent 62%),
     radial-gradient(1400px 900px at 50% 125%, var(--space-glow), transparent 62%),
     var(--bg);
 }
@@ -239,8 +261,8 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
    in _includes/backdrop.html. Each drawing is as tall as the window and 2:5 wide, capped at 40%
    of the window's width, and fades out toward the content in the middle. */
 .space__art {
-  --art: var(--bronze);
-  --art-hi: var(--bronze-hi);
+  --art: var(--circuit);
+  --art-hi: var(--circuit-hi);
   position: absolute; top: 0;
   width: auto; height: 100%;
   aspect-ratio: 2 / 5;
@@ -252,8 +274,8 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
           mask-image: linear-gradient(90deg, #000 40%, transparent);
 }
 .space__art--synapses {
-  --art: var(--purple);
-  --art-hi: var(--purple-hi);
+  --art: var(--synapse);
+  --art-hi: var(--synapse-hi);
   right: 0;
   -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent);
           mask-image: linear-gradient(270deg, #000 40%, transparent);
@@ -308,7 +330,7 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
 .brand:hover { color: var(--text); }
 .brand__mark { width: 36px; height: 36px; color: var(--teal); flex: none; }
 .mark__glyph { fill: var(--text); }
-.mark__tip { fill: var(--amber); }
+.mark__tip { fill: var(--sand); }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
   font-size: 18px; font-weight: 600;
@@ -391,9 +413,9 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   transition: transform 0.2s ease;
 }
 .nav-tile--neutral { --accent: var(--text-2); }
-.nav-tile--resume { --accent: var(--amber); }
-.nav-tile--deploy { --accent: var(--green); }
-.nav-tile--market { --accent: var(--violet); }
+.nav-tile--resume { --accent: var(--sand); }
+.nav-tile--deploy { --accent: var(--cyan); }
+.nav-tile--market { --accent: var(--purple); }
 
 .nav-tile::before,
 .nav-tile::after,
@@ -488,16 +510,15 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   box-shadow: 0 0 22px color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
-.btn--amber {
-  --btn-bg: var(--amber-fill);
-  --btn-fg: #111;
-  --btn-line: var(--amber-fill);
+.btn--bronze {
+  --btn-bg: var(--bronze-fill);
+  --btn-fg: var(--on-bronze);
+  --btn-line: var(--bronze-fill);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.btn--amber:hover {
-  --btn-bg: var(--amber-fill-hi);
-  --btn-line: var(--amber-fill-hi);
-  --btn-fg: #000;
+.btn--bronze:hover {
+  --btn-bg: var(--bronze-fill-hi);
+  --btn-line: var(--bronze-fill-hi);
 }
 
 .btn--slate {
@@ -652,9 +673,9 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
           backdrop-filter: blur(10px);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.portal--resume { --accent: var(--amber); }
-.portal--deploy { --accent: var(--green); }
-.portal--market { --accent: var(--violet); }
+.portal--resume { --accent: var(--sand); }
+.portal--deploy { --accent: var(--cyan); }
+.portal--market { --accent: var(--purple); }
 
 /* Corner brackets that open out on hover, like a targeting reticle. */
 .portal::before,
@@ -802,9 +823,9 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
           backdrop-filter: blur(10px);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.project[data-lang="rust"] { --accent: var(--rust); }
-.project[data-lang="kotlin"] { --accent: var(--violet); }
-.project[data-lang="various"] { --accent: var(--amber); }
+.project[data-lang="rust"] { --accent: var(--bronze); }
+.project[data-lang="kotlin"] { --accent: var(--purple); }
+.project[data-lang="various"] { --accent: var(--sand); }
 .project:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   border-top-color: var(--accent);
@@ -835,8 +856,8 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   border-radius: 999px;
 }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.status[data-status="production-maintenance"] { --status: var(--green); }
-.status[data-status="in-development"] { --status: var(--amber); }
+.status[data-status="production-maintenance"] { --status: var(--cyan); }
+.status[data-status="in-development"] { --status: var(--sand); }
 .status[data-status="archived"] { --status: var(--text-3); }
 
 .project--archived[data-lang] { --accent: var(--text-3); border-top-style: dashed; }
@@ -963,9 +984,9 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
     radial-gradient(circle at 72% 28%, color-mix(in srgb, var(--plate) 26%, transparent), transparent 58%),
     linear-gradient(135deg, var(--plate-from) 0%, var(--plate-to) 100%);
 }
-.visual__plate[data-lang="rust"] { --plate: var(--rust); }
-.visual__plate[data-lang="kotlin"] { --plate: var(--violet); }
-.visual__plate[data-lang="various"] { --plate: var(--amber); }
+.visual__plate[data-lang="rust"] { --plate: var(--bronze); }
+.visual__plate[data-lang="kotlin"] { --plate: var(--purple); }
+.visual__plate[data-lang="various"] { --plate: var(--sand); }
 
 .visual__ring {
   position: absolute;
@@ -1092,8 +1113,8 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   padding: 5px 10px 5px 11px;
   font-size: 11px; font-weight: 700; line-height: 1;
   letter-spacing: 0.1em; text-transform: uppercase;
-  color: #0b1416;
-  background: #e8f3f3;
+  color: #051223;
+  background: #f3ece4;
   border-radius: 999px 0 0 999px;
   box-shadow: inset -4px 0 0 var(--teal);
 }
@@ -1138,7 +1159,7 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   flex: none;
   display: inline-grid; place-items: center;
   width: var(--size); height: calc(var(--size) * 1.06);
-  background: linear-gradient(160deg, var(--teal), #2a6b6b 60%, var(--amber));
+  background: linear-gradient(160deg, var(--teal), #2a6e6f 60%, var(--sand));
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .hex-avatar img {
@@ -1239,13 +1260,13 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   display: inline-block; flex: none;
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 16%, transparent), 0 0 10px color-mix(in srgb, var(--green) 70%, transparent);
+  background: var(--cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 16%, transparent), 0 0 10px color-mix(in srgb, var(--cyan) 70%, transparent);
   animation: pulse 2.6s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 6%, transparent), 0 0 14px color-mix(in srgb, var(--green) 90%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--cyan) 6%, transparent), 0 0 14px color-mix(in srgb, var(--cyan) 90%, transparent); }
 }
 
 .deploy-grid {
@@ -1459,8 +1480,8 @@ a.pager__link:hover { background: var(--panel-hover); color: var(--teal-hi); }
 .prose blockquote {
   padding: 14px 20px; margin-left: 0; margin-right: 0;
   color: var(--text);
-  background: color-mix(in srgb, var(--amber-fill) 6%, transparent);
-  border-left: 3px solid var(--amber);
+  background: color-mix(in srgb, var(--sand) 7%, transparent);
+  border-left: 3px solid var(--sand);
 }
 .prose blockquote > :last-child { margin-bottom: 0; }
 
@@ -1470,10 +1491,10 @@ a.pager__link:hover { background: var(--panel-hover); color: var(--teal-hi); }
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--syn-comment); font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .nb { color: var(--teal); }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx { color: var(--syn-string); }
-.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .il { color: var(--rust); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .il { color: var(--bronze); }
 .highlight .nv, .highlight .vg, .highlight .vi, .highlight .no { color: var(--syn-name); }
 .highlight .nf, .highlight .nc, .highlight .nn, .highlight .nt { color: var(--syn-title); }
-.highlight .na, .highlight .py { color: var(--violet); }
+.highlight .na, .highlight .py { color: var(--purple); }
 .highlight .o, .highlight .ow, .highlight .p { color: var(--syn-punct); }
 .highlight .gp { color: var(--teal); user-select: none; }
 .highlight .err { color: var(--syn-error); }
@@ -1551,7 +1572,7 @@ a.pager__link:hover { background: var(--panel-hover); color: var(--teal-hi); }
   background: var(--teal);
   transform: rotate(45deg);
 }
-.entry__award { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; color: var(--amber); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.entry__award { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; color: var(--sand); font-size: 14px; font-weight: 600; line-height: 1.4; }
 .entry__award .icon { margin-top: 1px; }
 
 .project-block + .project-block { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
@@ -1699,7 +1720,7 @@ a.pager__link:hover { background: var(--panel-hover); color: var(--teal-hi); }
 /* ---------- Print (resume) ---------- */
 
 @media print {
-  :root { --text: #111; --text-2: #333; --text-3: #555; --teal: #0d6b6b; --teal-hi: #0d6b6b; --line: #ccc; }
+  :root { --text: #111; --text-2: #333; --text-3: #555; --teal: #2a6e6f; --teal-hi: #2a6e6f; --line: #ccc; }
   body { background: #fff; color: #111; font-size: 11pt; }
   .space, .site-header, .site-footer, .skip-link, .breadcrumbs, .resume-actions, .read-progress, .sidebar, .pager { display: none !important; }
   .panel { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -1708,8 +1729,8 @@ a.pager__link:hover { background: var(--panel-hover); color: var(--teal-hi); }
   .resume__cols { grid-template-columns: 1.5fr 1fr; gap: 0 28px; }
   .info-card, .project-list li { background: none; border-color: #ccc; break-inside: avoid; }
   .tag { background: none; border: 1px solid #bbb; color: #111; }
-  .entry__list li::before { background: #0d6b6b; }
-  .entry__award { color: #7a5c00; }
+  .entry__list li::before { background: #2a6e6f; }
+  .entry__award { color: #6f422d; }
   .hex-avatar { background: #ccc; }
   .timeline > li { break-inside: avoid; }
   a { color: inherit; }

@@ -11,6 +11,7 @@
   const storage = (area) => ({
     get(key) { try { return window[area].getItem(key); } catch { return null; } },
     set(key, value) { try { window[area].setItem(key, value); } catch { /* storage unavailable */ } },
+    remove(key) { try { window[area].removeItem(key); } catch { /* storage unavailable */ } },
   });
   const session = storage('sessionStorage');
   const local = storage('localStorage');
@@ -42,13 +43,19 @@
     });
   }
 
-  // ---------- Color theme: dark by default, light when chosen ----------
-  // The inline script in _layouts/default.html applies a saved choice before the first paint.
-  // This code saves new choices, keeps the button's state and the browser's toolbar color in
-  // sync, and follows a change made in another tab.
+  // ---------- Color theme: the visitor's choice, or else the system's setting ----------
+  // The inline script in _layouts/default.html applies the theme before the first paint. This
+  // code saves the visitor's choice, keeps the button's state and the browser's toolbar color in
+  // sync, and follows a change to the system's setting or a choice made in another tab.
   const THEME_KEY = 'jabbott:theme';
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  const wantsLight = () => {
+    const saved = local.get(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved === 'light';
+    return systemLight.matches;
+  };
   const setTheme = (light) => {
     if (light) root.dataset.theme = 'light';
     else delete root.dataset.theme;
@@ -60,11 +67,16 @@
     themeToggle.addEventListener('click', () => {
       const light = root.dataset.theme !== 'light';
       setTheme(light);
-      local.set(THEME_KEY, light ? 'light' : 'dark');
+      // A choice that differs from the system's setting is saved and wins over it. Switching back
+      // to the system's theme forgets the choice, so the site follows the system again.
+      if (light === systemLight.matches) local.remove(THEME_KEY);
+      else local.set(THEME_KEY, light ? 'light' : 'dark');
     });
   }
+  systemLight.addEventListener('change', () => setTheme(wantsLight()));
   window.addEventListener('storage', (event) => {
-    if (event.key === THEME_KEY) setTheme(event.newValue === 'light');
+    // A null key means another tab cleared all of storage.
+    if (event.key === THEME_KEY || event.key === null) setTheme(wantsLight());
   });
   setTheme(root.dataset.theme === 'light');
 
@@ -135,7 +147,7 @@
     dot.setAttribute('aria-hidden', 'true');
     kicker.append(dot, ` Online // ${d.language || 'Web'}`);
     const actions = el('div', 'btn-row');
-    const launch = el('a', 'btn btn--amber btn--sm', 'Launch');
+    const launch = el('a', 'btn btn--bronze btn--sm', 'Launch');
     launch.href = d.url;
     launch.target = '_blank';
     launch.rel = 'noopener';
