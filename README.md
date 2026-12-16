@@ -128,6 +128,15 @@ the full text of every post.
 Feed readers subscribe to it, and search engines read it as a list of recent posts, which is why
 `robots.txt` lists it as a sitemap next to `sitemap.xml`.
 
+### Search engine verification
+
+Google Search Console and Bing Webmaster Tools both need proof that you own the site before they
+accept a sitemap. A DNS TXT record added in Cloudflare verifies the whole domain, including
+`www` and every project site, and needs no change here. To verify with a meta tag instead, paste
+the tag's `content` value into `webmaster_verifications` in `_config.yml` (`google` or `bing`);
+every page then carries the tag. Bing can also import a site that Search Console has verified.
+Submit `https://jabbott.dev/sitemap.xml`, plus the project sitemaps that `robots.txt` lists.
+
 ### Project sites and subdomains
 
 Project sites GitHub Pages serves under this domain (`https://jabbott.dev/<Repo>/`) share this

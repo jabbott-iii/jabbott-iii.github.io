@@ -37,6 +37,13 @@
   <title>{{ seo_title | strip_html | strip }}</title>
   <meta name="description" content="{{ seo_desc | escape }}">
   <meta name="author" content="{{ site.author.name | escape }}">
+{%- assign seo_verify = site.webmaster_verifications %}
+{%- if seo_verify.google and seo_verify.google != '' %}
+  <meta name="google-site-verification" content="{{ seo_verify.google | escape }}">
+{%- endif %}
+{%- if seo_verify.bing and seo_verify.bing != '' %}
+  <meta name="msvalidate.01" content="{{ seo_verify.bing | escape }}">
+{%- endif %}
   <meta name="robots" content="{% if page.sitemap == false %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
   <link rel="canonical" href="{{ seo_url }}">
   <link rel="author" href="{{ '/resume/' | absolute_url }}">
