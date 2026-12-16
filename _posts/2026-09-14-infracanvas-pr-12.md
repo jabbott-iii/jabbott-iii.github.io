@@ -5,7 +5,7 @@ date: 2026-09-14 15:00:00 -0700
 categories: [intro]
 project: open-source
 kind: Contribution
-description: "Pull request #12 to InfraCanvas is merged: LXD and Incus containers now get the same browser terminal and start, stop and restart actions as Docker containers and Kubernetes pods."
+description: "Pull request #12 to InfraCanvas is merged: LXD and Incus containers get the browser terminal and start, stop, and restart actions of Docker and Kubernetes."
 ---
 
 # [InfraCanvas #12: LXD/Incus terminal exec and lifecycle actions](https://github.com/bytestrix/InfraCanvas/pull/12)

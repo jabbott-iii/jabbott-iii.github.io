@@ -5,7 +5,7 @@ date: 2026-09-22 08:00:00 -0700
 categories: [intro]
 project: open-source
 kind: Contribution
-description: "Pull request #19 to InfraCanvas is merged: local kubeconfig auto-discovery is now reported in every snapshot, announced in the UI and can be turned off with a flag or environment variable."
+description: "Pull request #19 to InfraCanvas is merged: snapshots report local kubeconfig discovery, the UI announces it, and a flag or environment variable turns it off."
 ---
 
 # [InfraCanvas #19: explicit, countable and opt-out local kubeconfig discovery](https://github.com/bytestrix/InfraCanvas/pull/19)

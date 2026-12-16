@@ -5,7 +5,7 @@ date: 2026-10-15 09:00:00 -0700
 categories: [intro]
 project: open-source
 kind: Contribution
-description: "Pull request #1682 to s3-orchestrator is merged: the Nomad and Kubernetes demos now run MinIO, PostgreSQL, Redis and the full observability stack inside the scheduler they demonstrate, instead of docker-compose."
+description: "Pull request #1682 to s3-orchestrator is merged: each Nomad or Kubernetes demo now runs MinIO, PostgreSQL, Redis, and monitoring inside that scheduler."
 ---
 
 # [s3-orchestrator #1682: run the demo backing services in Nomad and Kubernetes](https://github.com/afreidah/s3-orchestrator/pull/1682)

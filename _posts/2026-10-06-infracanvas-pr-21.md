@@ -5,7 +5,7 @@ date: 2026-10-06 09:00:00 -0700
 categories: [intro]
 project: open-source
 kind: Contribution
-description: "Pull request #21 to InfraCanvas is merged: the open source dashboard gets Machines and Clusters pages with status cards, a capped sidebar, a sidebar overflow fix and a build with zero lint warnings."
+description: "Pull request #21 to InfraCanvas is merged: its open-source dashboard gets Machines and Clusters pages, a capped sidebar, a sidebar fix, and zero lint warnings."
 ---
 
 # [InfraCanvas #21: Machines and Clusters pages, and a clean frontend build](https://github.com/bytestrix/InfraCanvas/pull/21)
