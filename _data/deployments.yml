@@ -40,7 +40,33 @@
   url: https://jabbott.dev/Cargobay/
   language: Rust
   llms: https://jabbott.dev/Cargobay/llms.txt
-  summary: "Live demo for Cargobay, a zero-dependency Rust IDE: the checks and libraries that run on each commit, its architecture, and the progress of every feature."
+  sitemap: https://jabbott.dev/Cargobay/sitemap.xml
+  summary: "The website for Cargobay, an integrated development environment (IDE) in Rust with no third-party crates, built from each commit of its main branch that passes continuous integration (CI) on Linux, macOS, and Windows. It lists every feature and its progress, shows that commit's checks and two of its libraries at work, lays out the roadmap, explains how to build and run it, and draws every architecture diagram."
+  pages:
+    - name: Features
+      url: https://jabbott.dev/Cargobay/features/
+      summary: "Every feature of Cargobay by area, from its text engine and user interface to toolchains, Git, language-model agents, and Android and iOS builds, each marked shipped, in progress, or planned, with its roadmap tasks."
+    - name: Demos and Plans
+      url: https://jabbott.dev/Cargobay/demos-and-plans/
+      summary: "The gate (the checks CI runs before a build is published) and the output of two example programs, one for its JSON and TOML parsers and one for its text engine, from the latest build; then the roadmap, every milestone and task with its state, and the backlog."
+    - name: Instructions
+      url: https://jabbott.dev/Cargobay/instructions/
+      summary: "A guide to building Cargobay from source and running it on Linux: what it needs, starting it, the shell's shortcuts and command palette, settings and keymaps, and running its checks."
+    - name: Architecture
+      url: https://jabbott.dev/Cargobay/architecture/
+      summary: "C4 diagrams of Cargobay (a standard way to draw software architecture at several levels of zoom): its programs, the components inside the IDE and its xtask task runner, and its crates by layer."
+    - name: Components
+      url: https://jabbott.dev/Cargobay/architecture/components/
+      summary: "Component diagrams of Cargobay's subsystems and what each offers the others: text and formats, the OS layer and rendering, languages and toolchains, agents, and the development tools."
+    - name: The main types
+      url: https://jabbott.dev/Cargobay/architecture/classes/
+      summary: "Class diagrams of Cargobay's main types, crate by crate: errors, input, the fuzz engine, the parsers, the rope (a tree of text chunks that keeps edits to large files fast), the undo tree, fonts, the user interface toolkit, the editor, and the workspace."
+    - name: Sequences
+      url: https://jabbott.dev/Cargobay/architecture/sequences/
+      summary: "Sequence diagrams of Cargobay: the CI gate, fuzzing (running code on generated inputs to find crashes), loading and saving a file, undo, startup to the first frame, a keystroke to pixels, and the planned language, tool, agent, and Android flows."
+    - name: Data flow and state
+      url: https://jabbott.dev/Cargobay/architecture/data-flow-and-state/
+      summary: "Data flow and state diagrams of Cargobay: how a file, buffers, and fuzz runs move through it, and the states of a fuzz run, the undo history, a saved file, workspace trust, and toasts, each marked built or planned."
 
 - name: Doctrina
   repo: jabbott-iii/Doctrina
