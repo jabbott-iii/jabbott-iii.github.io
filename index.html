@@ -77,7 +77,7 @@ body_class: home
         <h2 class="section-title" id="projects-title">Projects</h2>
         <span class="section-head__count">{{ active_count }} active</span>
       </div>
-      <ul class="project-grid">
+      <ul class="project-grid" data-project-grid>
         {%- for p in listed %}
         {%- if p.status == 'Archived' %}{% continue %}{% endif %}
         {% include project-card.html project=p %}
@@ -91,7 +91,7 @@ body_class: home
         <span class="section-head__count">{{ archived_count }} archived</span>
       </div>
       {%- if archived_count > 0 %}
-      <ul class="project-grid">
+      <ul class="project-grid" data-project-grid>
         {%- for p in archived %}
         {% include project-card.html project=p %}
         {%- endfor %}

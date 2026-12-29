@@ -80,10 +80,10 @@
   });
   setTheme(root.dataset.theme === 'light');
 
-  // ---------- Deployments: menu + live discovery from GitHub ----------
-  const DEPLOY_CACHE = 'jabbott:deployments:v1';
-  const DEPLOY_TTL = 60 * 60 * 1000;
-  let deploySync = null;
+  // ---------- GitHub repositories: shared by the project tiles and the deployments ----------
+  const REPO_CACHE = 'jabbott:repos:v1';
+  const REPO_TTL = 60 * 60 * 1000;
+  let repoRequest = null;
 
   const pagesUrl = (repo) => {
     const home = (repo.homepage || '').trim();
@@ -91,12 +91,12 @@
     return `${SITE_URL}/${repo.name}/`;
   };
 
-  const fetchDeployments = async () => {
-    const cached = session.get(DEPLOY_CACHE);
+  const loadRepos = async () => {
+    const cached = session.get(REPO_CACHE);
     if (cached) {
       try {
         const data = JSON.parse(cached);
-        if (Date.now() - data.time < DEPLOY_TTL) return data.repos;
+        if (Date.now() - data.time < REPO_TTL) return data.repos;
       } catch { /* ignore a bad cache entry */ }
     }
     const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`, {
@@ -104,18 +104,53 @@
     });
     if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
     const self = `${GITHUB_USER}.github.io`.toLowerCase();
-    const repos = (await res.json())
-      .filter((r) => r.has_pages && !r.fork && !r.archived && r.name.toLowerCase() !== self)
-      .map((r) => ({
-        name: r.name,
-        repo: r.full_name,
-        url: pagesUrl(r),
-        summary: r.description || '',
-        language: r.language || '',
-      }));
-    session.set(DEPLOY_CACHE, JSON.stringify({ time: Date.now(), repos }));
+    const repos = (await res.json()).map((r) => ({
+      name: r.name,
+      repo: r.full_name,
+      url: pagesUrl(r),
+      summary: r.description || '',
+      language: r.language || '',
+      stars: r.stargazers_count || 0,
+      deployed: r.has_pages && !r.fork && !r.archived && r.name.toLowerCase() !== self,
+    }));
+    session.set(REPO_CACHE, JSON.stringify({ time: Date.now(), repos }));
     return repos;
   };
+
+  // One request serves the whole page. A failed one is forgotten, so the next caller tries again.
+  const fetchRepos = () => {
+    if (!repoRequest) {
+      repoRequest = loadRepos().catch((error) => {
+        repoRequest = null;
+        throw error;
+      });
+    }
+    return repoRequest;
+  };
+
+  // ---------- Project tiles: most GitHub stars first ----------
+  // The HTML lists the tiles in the order of _data/projects.yml. They stay that way if GitHub
+  // can't be reached.
+  const projectGrids = document.querySelectorAll('[data-project-grid]');
+  if (projectGrids.length) {
+    fetchRepos()
+      .then((repos) => {
+        const stars = new Map(repos.map((r) => [r.repo.toLowerCase(), r.stars]));
+        const count = (tile) => stars.get(tile.dataset.repo) || 0;
+        projectGrids.forEach((grid) => {
+          const tiles = [...grid.children];
+          // sort() is stable, so tied tiles keep the order they had.
+          const sorted = [...tiles].sort((a, b) => count(b) - count(a));
+          // Moving a tile takes the focus off a link inside it, so leave a grid in use alone.
+          if (grid.contains(document.activeElement)) return;
+          if (sorted.some((tile, i) => tile !== tiles[i])) grid.append(...sorted);
+        });
+      })
+      .catch(() => { /* GitHub could not be reached: keep the saved order. */ });
+  }
+
+  // ---------- Deployments: menu + live discovery from GitHub ----------
+  let deploySync = null;
 
   const renderDeployItem = (d) => {
     const li = el('li', 'deploy-item deploy-item--new');
@@ -176,11 +211,11 @@
   const syncDeployments = () => {
     if (deploySync) return deploySync;
     setDeployStatus('Checking GitHub for live Pages sites…');
-    deploySync = fetchDeployments()
+    deploySync = fetchRepos()
       .then((repos) => {
         const known = new Set([...document.querySelectorAll('[data-deploy-repo]')].map((n) => n.dataset.deployRepo));
         let added = 0;
-        repos.forEach((d) => {
+        repos.filter((r) => r.deployed).forEach((d) => {
           if (known.has(d.repo.toLowerCase())) return;
           added += 1;
           document.querySelectorAll('[data-deploy-list]').forEach((list) => list.append(renderDeployItem(d)));

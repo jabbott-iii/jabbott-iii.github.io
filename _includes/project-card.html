@@ -1,14 +1,15 @@
 {%- comment -%}
   One project from _data/projects.yml, for the home page's Projects and Archive columns. A project
   whose repository has an entry in _data/deployments.yml also links to that site, and a project
-  named in a post's `archived_projects` links to the newest such post.
+  named in a post's `archived_projects` links to the newest such post. assets/js/site.js sorts the
+  tiles by the GitHub stars of the repository in `data-repo`.
 {%- endcomment -%}
 {%- assign pc = include.project -%}
 {%- assign pc_posts = site.posts | where: 'project', pc.slug | size -%}
 {%- assign pc_archive = site.posts | where_exp: 'post', 'post.archived_projects contains pc.slug' | first -%}
 {%- assign pc_repo = pc.repo | remove: 'https://github.com/' -%}
 {%- assign pc_site = site.data.deployments | where: 'repo', pc_repo | first -%}
-<li class="project{% if pc.status == 'Archived' %} project--archived{% endif %}" data-lang="{{ pc.language | default: 'none' | downcase }}">
+<li class="project{% if pc.status == 'Archived' %} project--archived{% endif %}" data-lang="{{ pc.language | default: 'none' | downcase }}" data-repo="{{ pc_repo | downcase | escape }}">
   <p class="project__meta"><span class="project__lang">{{ pc.language }}</span><span class="status" data-status="{{ pc.status | slugify }}">{{ pc.status }}</span></p>
   <h3 class="project__name">{{ pc.name }}</h3>
   <p class="project__summary">{{ pc.summary }}</p>
