@@ -1,28 +1,25 @@
-# Resume data, copied from https://www.linkedin.com/in/josephabbottiii/ (signed-in view) on 2026-11-22.
+# Resume data, copied from https://www.linkedin.com/in/josephabbottiii/ (signed-in view) on 2026-12-29.
 # Wording is LinkedIn's; only separators were changed for display. One LinkedIn entry is left out
 # on purpose: see the note above `certifications`.
 source: https://www.linkedin.com/in/josephabbottiii/
-synced: 2026-11-22
+synced: 2026-12-29
 
 name: "Joseph Abbott III"
-headline: "Software Engineer · AWS Certified · Open Source Contributor · DevOps · AI Engineering · Experienced with government cybersecurity frameworks and policy."
+headline: "IT Infrastructure Engineer · DevOps, Software, and AI Engineering · Linux, Kubernetes, Go, Python, CI/CD · AWS Certified"
 location: "Boise Metropolitan Area"
 address:
   locality: "Boise Metropolitan Area"
   country: US
 clearance: "Active DoD Secret Clearance"
 
-# First paragraph of the About section; also used as the description in structured data.
+# The description of the person in structured data; no page shows it. It was the first paragraph of
+# LinkedIn's About section, which was empty at the last sync. If that section comes back, add its
+# paragraphs as an `about` list and its top skills as a `top_skills` list: the resume page shows each
+# list only when this file has it.
 summary: >-
   Marine veteran and Senior Field Engineer who keeps mission-critical training systems secure and
   running, now bringing that operational discipline to DevOps, Software Engineering, and Platform
   Engineering.
-
-about:
-  - "Marine veteran and Senior Field Engineer who keeps mission-critical training systems secure and running, now bringing that operational discipline to DevOps, Software Engineering, and Platform Engineering."
-  - "On my own time, I build software, publish it on GitHub, and write about it in my engineering log at jabbott.dev. Since July 2026, I have released four command-line tools in Go, including Cryptare, a file encryption tool with signed releases. I have also published Denarii Dolor on Google Play: an Android app, written in Kotlin, that keeps personal finance records encrypted on the phone. I have had five pull requests merged into three open-source projects. I am now writing Rust projects with no third-party libraries, such as the 2D game engine Nadir and the SQL database Hardshelldb."
-  - "Clearance: Secret"
-  - "I’m relocating to Boise, Idaho, and I’m open to DevOps, DevSecOps, Cloud, and Software Engineering roles in Boise or remote. Let’s connect."
 
 links:
   - label: "LinkedIn"
@@ -41,12 +38,10 @@ experience:
     period: "Aug 2022 – Present"
     location: "Luke AFB · On-site"
     highlights:
-      - "Installed security updates on 300 machines to harden them against threats."
-      - "Installed all new hardware and software on 300 machines, 12 F-35 cockpits, and 300 projectors. Enabling the training of 50+ F-35 pilots a day."
-      - "Maintain, deploy, and repair 24 SuSE file servers and 48 RHEL virtual machines."
-      - "Managed all user access for 68+ users on 16 isolated intranets with active directory."
-      - "Preflight and launch flight simulations, completing up to 84 simulated missions per day."
-      - "Utilized ALIS for all equipment change management and maintenance, to successfully replace or fix $21.5M+ in hardware."
+      - "Deploy, maintain, and repair 24 SUSE file servers and 48 RHEL virtual machines for training systems."
+      - "Maintain 300 machines (hardware, software, security updates) and Active Directory access for 68+ users."
+      - "Track all equipment changes and maintenance, with $21.5M+ in hardware replaced or repaired."
+      - "Automated DoD IAVM security patching on 120+ machines with PowerShell, saving 36 labor hours a month."
 
   - role: "Senior Field Engineer"
     org: "Delaware Resource Group"
@@ -144,14 +139,6 @@ volunteer:
     cause: "Social Services"
     period: "Sep 2015 – Nov 2019"
     summary: "Community relation building in Okinawa, Japan."
-
-# The "Top skills" picked on the About card.
-top_skills:
-  - "Software Engineers"
-  - "Open-Source Software"
-  - "Claude Code"
-  - "Continuous Integration and Continuous Delivery (CI/CD)"
-  - "Cloud Computing"
 
 # LinkedIn's three skill categories, in LinkedIn's order.
 skills:

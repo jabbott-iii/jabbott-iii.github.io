@@ -39,12 +39,14 @@ body_class: resume
       </div>
     </header>
 
+    {%- if r.about %}
     <section class="resume__section resume__summary" aria-labelledby="summary-title">
       <h2 class="section-title" id="summary-title">About</h2>
       {%- for para in r.about %}
       <p>{{ para }}</p>
       {%- endfor %}
     </section>
+    {%- endif %}
 
     <div class="resume__cols">
       <div class="resume__main">
