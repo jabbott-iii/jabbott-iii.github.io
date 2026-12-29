@@ -1,4 +1,5 @@
-# Sites deployed from repositories (GitHub Pages project sites and any subdomains).
+# Sites deployed from repositories: GitHub Pages project sites, subdomains, and sites on a domain of
+# their own.
 # Listed here they get the Deployments menu entry, a card on /deployments/, an llms.txt link,
 # structured data, and (when served from this domain) a sitemap entry.
 # The Deployments menu also asks the GitHub API for Pages-enabled repos at runtime and adds any
@@ -7,7 +8,8 @@
 # a link under its deployment in llms.txt and (when served from this domain) a sitemap entry.
 # `llms` is the address of the site's own llms.txt, which llms.txt links to.
 # `sitemap` is the address of the site's own sitemap.xml. robots.txt lists it, because crawlers
-# read robots.txt only at the root of the host and never look for a sitemap inside /Repo/.
+# read robots.txt only at the root of the host and never look for a sitemap inside /Repo/. Leave it
+# out for a site on another host, whose own robots.txt has to list its sitemap.
 - name: Nadir
   repo: jabbott-iii/Nadir
   url: https://jabbott.dev/Nadir/
@@ -88,3 +90,17 @@
     - name: "PE101: Prompt Engineering from First Prompt to Coding Agents"
       url: https://jabbott.dev/Doctrina/pe101/
       summary: "A free, self-paced course, published as a Jupyter Book, that takes programmers from their first prompt to configuring a coding agent. No part of it calls a model, so it needs no account or API key."
+
+- name: Lunite
+  repo: jabbott-iii/Lunite
+  url: https://lunite-lang.org/
+  language: Rust
+  llms: https://lunite-lang.org/llms.txt
+  summary: "The website for Lunite, a small scripting language that runs inside Rust programs, made for AI coding agents to write. It shows example scripts with the exact output of each, benchmarks against six other languages, and what works today."
+  pages:
+    - name: Primer
+      url: https://lunite-lang.org/primer/
+      summary: "Today's Lunite on one page, as its differences from Lua and from Python, with examples and exactly what each one prints."
+    - name: Questions and answers
+      url: https://lunite-lang.org/faq/
+      summary: "How Lunite differs from Lua and Python, how fast it runs, how to embed it in a Rust program, which platforms it runs on, and whether it's ready to use."
