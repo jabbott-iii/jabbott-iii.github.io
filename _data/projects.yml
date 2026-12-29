@@ -1,16 +1,75 @@
 # Projects referenced by posts (`project:` front matter), the home page, llms.txt and structured data.
-# The home page lists them in this order. Set `status: Archived` to move a project from the
-# Projects column to the Archive column.
+# The home page puts the project with the most GitHub stars first: assets/js/site.js asks GitHub for
+# the star counts and sorts the tiles. Without JavaScript, or when GitHub can't be reached, the tiles
+# keep the order of this file, and tied projects always do. So keep the file in star order too:
+# active projects, then archived ones, then unlisted ones.
+# Set `status: Archived` to move a project from the Projects column to the Archive column.
 # Set `listed: false` to leave a project out of the Projects and Archive columns, the project list
 # in llms.txt, and the home page's structured data, while posts, the resume, and the Market page
 # can still look it up by its slug.
 # A project whose repository has an entry in _data/deployments.yml gets a link to that site.
+- slug: doctrina
+  name: Doctrina
+  repo: https://github.com/jabbott-iii/Doctrina
+  language: Markdown
+  status: Ongoing
+  summary: "Rules and skills for large language model (LLM) coding agents, ready for any repository to copy. The rules set standards for writing, commits, testing, web front ends, and 16 languages and platforms. The skills are slash commands that plan a project, sweep its code for bugs and vulnerabilities, and build courses. Its website also hosts two free, self-paced courses: LUA101 on Lua 5.4 and PE101 on prompt engineering."
+
+- slug: nadir
+  name: Nadir
+  repo: https://github.com/jabbott-iii/Nadir
+  language: Rust
+  status: In development
+  summary: "Engine for top-down 2D desktop games, built with no third-party crates: its own OS bindings, OpenGL renderer, entity component system (ECS), collision, audio mixer, asset pipeline, and build tools. Its fixed 60 Hz simulation is deterministic: the same seed and inputs replay to the same game state on the same build."
+
+- slug: rustedscreep
+  name: rustedscreep
+  repo: https://github.com/jabbott-iii/rustedscreep
+  language: Rust
+  status: Production maintenance
+  summary: "Rust bot for Screeps: World, an online strategy game played by writing the code that controls your units. Compiled to WebAssembly, it runs live on the official server, and its v1.0.0 release is on GitHub and crates.io. It runs a colony's economy, plans its bases, mines neighboring rooms, defends them, claims new rooms, attacks other players, and trades on the market. Its attacks and room claims have run only in tests so far, not on the live server."
+
+- slug: agenticforge
+  name: Agenticforge
+  repo: https://github.com/jabbott-iii/Agenticforge
+  language: Rust
+  status: In development
+  summary: "Rust CLI that copies Doctrina's rules and skills for AI coding agents into a project, each under a number that never changes, and later updates or removes them. It also runs two Model Context Protocol (MCP) servers, programs that give an agent tools to call. Installing agents is planned, and no version has been released yet."
+
+- slug: cargobay
+  name: Cargobay
+  repo: https://github.com/jabbott-iii/Cargobay
+  language: Rust
+  status: In development
+  summary: "Zero-dependency IDE and code editor with a native GUI in the jabbott.dev style, a Vim-style terminal UI, first-class Rust and Markdown, Android and iOS builds, and pluggable AI agents."
+
+- slug: lunite
+  name: Lunite
+  repo: https://github.com/jabbott-iii/Lunite
+  language: Rust
+  status: In development
+  summary: "Scripting language for Rust programs to embed, with Lua's statements and Python's operators, built with no third-party crates. It is made for AI coding agents to write and read in few tokens (the pieces of text a model works in), a goal it hasn't met yet. Scripts run today, under limits that the program embedding them sets, but the sandbox isn't ready for scripts you don't trust. A shorter syntax, a first release, and a just-in-time (JIT) compiler are planned."
+
+- slug: open-source
+  name: Open Source
+  repo: https://github.com/jabbott-iii/open-source-project-contributions
+  language: Various
+  status: Ongoing
+  summary: "Merged pull requests to s3-orchestrator, AegisFlow and InfraCanvas."
+
 - slug: munus
   name: Munus
   repo: https://github.com/jabbott-iii/Munus
   language: Go
   status: Archived
   summary: "Terminal-first task manager with a Bubble Tea TUI and Cobra CLI, SQLite storage, tags, relative deadlines and import/export."
+
+- slug: capsus
+  name: Capsus
+  repo: https://github.com/jabbott-iii/Capsus
+  language: Go
+  status: Archived
+  summary: "CLI toolbox that bundles every command-line tool I have built into one binary."
 
 - slug: cryptare
   name: Cryptare
@@ -33,80 +92,3 @@
   status: Active
   listed: false
   summary: "Android personal finance app that keeps an encrypted (SQLCipher) ledger on the phone, with no account, ads, analytics or internet access."
-
-- slug: nadir
-  name: Nadir
-  repo: https://github.com/jabbott-iii/Nadir
-  language: Rust
-  status: In development
-  summary: "Engine for top-down 2D desktop games, built with no third-party crates: its own OS bindings, OpenGL renderer, entity component system (ECS), collision, audio mixer, asset pipeline, and build tools. Its fixed 60 Hz simulation is deterministic: the same seed and inputs replay to the same game state on the same build."
-
-- slug: cargobay
-  name: Cargobay
-  repo: https://github.com/jabbott-iii/Cargobay
-  language: Rust
-  status: In development
-  summary: "Zero-dependency IDE and code editor with a native GUI in the jabbott.dev style, a Vim-style terminal UI, first-class Rust and Markdown, Android and iOS builds, and pluggable AI agents."
-
-- slug: hardshelldb
-  name: Hardshelldb
-  repo: https://github.com/jabbott-iii/Hardshelldb
-  language: Rust
-  status: In development
-  summary: "All-in-one SQL database built with no third-party crates, usable as an embedded library, an interactive shell or a PostgreSQL wire-protocol server, with serializable transactions in a single file."
-
-- slug: softshelldb
-  name: Softshelldb
-  repo: https://github.com/jabbott-iii/Softshelldb
-  language: Rust
-  status: In development
-  summary: "All-in-one embedded NoSQL database built with no third-party crates: key-value, documents, graph, time-series, full-text and vector search in one crash-safe transactional engine."
-
-- slug: capsus
-  name: Capsus
-  repo: https://github.com/jabbott-iii/Capsus
-  language: Go
-  status: Archived
-  summary: "CLI toolbox that bundles every command-line tool I have built into one binary."
-
-- slug: rustedscreep
-  name: rustedscreep
-  repo: https://github.com/jabbott-iii/rustedscreep
-  language: Rust
-  status: Production maintenance
-  summary: "Rust bot for Screeps: World, an online strategy game played by writing the code that controls your units. Compiled to WebAssembly, it runs live on the official server, and its v1.0.0 release is on GitHub and crates.io. It runs a colony's economy, plans its bases, mines neighboring rooms, defends them, claims new rooms, attacks other players, and trades on the market. Its attacks and room claims have run only in tests so far, not on the live server."
-
-- slug: agenticforge
-  name: Agenticforge
-  repo: https://github.com/jabbott-iii/Agenticforge
-  language: Rust
-  status: In development
-  summary: "Rust CLI that copies Doctrina's rules and skills for AI coding agents into a project, each under a number that never changes, and later updates or removes them. It also runs two Model Context Protocol (MCP) servers, programs that give an agent tools to call. Installing agents is planned, and no version has been released yet."
-
-- slug: aegis
-  name: Aegis
-  repo: https://github.com/jabbott-iii/Aegis
-  language: Kotlin
-  status: In development
-  summary: "Planned Android security app that will pair malware scanning with defenses against AI-era threats, such as fake AI-assistant apps and scam messages, and decide every verdict on the phone. Only its foundations exist so far; it offers no protection yet."
-
-- slug: doctrina
-  name: Doctrina
-  repo: https://github.com/jabbott-iii/Doctrina
-  language: Markdown
-  status: Ongoing
-  summary: "Rules and skills for large language model (LLM) coding agents, ready for any repository to copy. The rules set standards for writing, commits, testing, web front ends, and 16 languages and platforms. The skills are slash commands that plan a project, sweep its code for bugs and vulnerabilities, and build courses. Its website also hosts two free, self-paced courses: LUA101 on Lua 5.4 and PE101 on prompt engineering."
-
-- slug: lunaferra
-  name: Lunaferra
-  repo: https://github.com/jabbott-iii/Lunaferra
-  language: Rust
-  status: In development
-  summary: "Scripting language derived from Lua 5.5, with Python's operators, for Rust programs to embed, built with no third-party crates. It is designed to keep memory safe whatever a script does and to free memory in the same order on every run. The parser and the heap, strings, and tables of its virtual machine work. The compiler, running scripts, and a just-in-time (JIT) compiler are planned."
-
-- slug: open-source
-  name: Open Source
-  repo: https://github.com/jabbott-iii/open-source-project-contributions
-  language: Various
-  status: Ongoing
-  summary: "Merged pull requests to s3-orchestrator, AegisFlow and InfraCanvas."

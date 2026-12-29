@@ -101,7 +101,7 @@ The code is split into three crates and a loader:
 - `rustedscreep-wasm` copies the game's state into Rust each tick, issues the intents, and saves the bot's records between ticks.
 - A TypeScript loader starts the wasm, calls it every tick, and recovers from traps.
 
-rustedscreep uses third-party crates, among them screeps-game-api 0.23.5 and wasm-bindgen 0.2.130, unlike [Nadir](https://github.com/jabbott-iii/Nadir) and [Lunaferra](https://github.com/jabbott-iii/Lunaferra), which use none.
+rustedscreep uses third-party crates, among them screeps-game-api 0.23.5 and wasm-bindgen 0.2.130, unlike [Nadir](https://github.com/jabbott-iii/Nadir) and [Lunite](https://github.com/jabbott-iii/Lunite), which use none.
 
 The [roadmap](https://github.com/jabbott-iii/rustedscreep/blob/main/docs/ROADMAP.md) closes a phase only when its exit gate passes. An exit gate is a list of checks, each with evidence recorded in [`docs/STATUS.md`](https://github.com/jabbott-iii/rustedscreep/blob/main/docs/STATUS.md). The 13 phases took from November 13 to December 13, 2026, with releases v0.1.0 on November 24 and v0.2.0 and v0.3.0 on December 4. [`docs/DECISIONS.md`](https://github.com/jabbott-iii/rustedscreep/blob/main/docs/DECISIONS.md) holds 67 architecture decision records, short documents that each record one choice and its reasons. [`docs/VERIFICATION_LOG.md`](https://github.com/jabbott-iii/rustedscreep/blob/main/docs/VERIFICATION_LOG.md) lists every game rule and number the code relies on, with its source.
 
