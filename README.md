@@ -56,12 +56,18 @@ can get the next day's date in its address.
 
 ## Projects and the archive
 
-The home page lists every project in `_data/projects.yml`, in file order, with its summary, status
-and links to the repository and its log entries. A project whose repository also has an entry in
+The home page lists every project in `_data/projects.yml` with its summary, status, and links to the
+repository and its log entries. A project whose repository also has an entry in
 `_data/deployments.yml` gets a **Website** link to that site, on its card, in the sidebar of its
 posts, in `llms.txt`, and in the structured data. To archive a project, set `status: Archived`: it
 moves from the Projects column to the Archive column, and `llms.txt` lists it under
 "Archived projects".
+
+In each column, the project with the most GitHub stars comes first. `assets/js/site.js` asks the
+GitHub API for the star counts, at most once an hour in each browser tab, and sorts the cards. Cards
+with the same number of stars keep the order of the file. So do all cards when JavaScript is off or
+GitHub can't be reached. The log's filters, `llms.txt`, and the structured data always use the order
+of the file, so keep the file in star order too.
 
 To point archived projects at a post about them, list their slugs in that post's front matter, as
 `archived_projects: [munus, cryptare]`. Each listed project's card gets an **Archive log** button
@@ -83,7 +89,9 @@ GitHub API for any of your non-fork repositories with Pages switched on and adds
 from the file, so a new deployment shows up before the file is updated. Add an entry to the file
 to give a deployment a proper description, structured data and (for sites under `jabbott.dev`) a
 sitemap entry. If the site publishes its own `llms.txt` or `sitemap.xml`, add their addresses as
-`llms` and `sitemap`: `llms.txt` links to the first, and `robots.txt` lists the second.
+`llms` and `sitemap`: `llms.txt` links to the first, and `robots.txt` lists the second. Leave out
+`sitemap` for a site on another host, such as `lunite-lang.org`: that host's own `robots.txt` has to
+list it.
 
 ## Market
 
@@ -111,8 +119,10 @@ goes up by one.
 profile. When LinkedIn changes, update the matching entries and the `synced` date. Leave out the
 "Bachelor of Science, Software Engineering" entry under LinkedIn's licenses and certifications:
 the degree is already under education, and LinkedIn lists it there only to host its verification
-link. The `clearance` field and the matching About line and skill appear on the public page and in
-`llms.txt`; delete them there if the clearance should not be public.
+link. The `clearance` field and the matching skill appear on the public page, and `llms.txt` lists
+the field; delete both from the file if the clearance should not be public. LinkedIn's About section
+was empty at the last sync, so the page has none. If it comes back, add `about` and `top_skills`
+lists to the file.
 
 ## SEO and GEO
 
@@ -173,9 +183,10 @@ into the project site's `<head>` and fill in the placeholders:
 </script>
 ```
 
-A deployment on its own subdomain (for example `nadir.jabbott.dev`) is a separate host, so it
-also needs its own `robots.txt` (copy this repo's and change the `Sitemap:` line), its own
-`sitemap.xml`, and ideally its own `llms.txt` that links back to <https://jabbott.dev/llms.txt>.
+A deployment on its own subdomain (for example `nadir.jabbott.dev`) or its own domain (for example
+`lunite-lang.org`) is a separate host, so it also needs its own `robots.txt` (copy this repo's and
+change the `Sitemap:` line), its own `sitemap.xml`, and ideally its own `llms.txt` that links back to
+<https://jabbott.dev/llms.txt>.
 
 ### Cloudflare
 
